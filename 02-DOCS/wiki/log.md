@@ -1,5 +1,9 @@
 # Wiki Log
 
+## [2026-12-02] modules | creación de productos en CORE (Shipedge)
+
+Agregado artículo [core-crear-productos.md](modules/core-crear-productos.md) sobre creación de productos en CORE (Shipedge), actualizado [gaps.md](gaps.md) e [index.md](index.md), y agregada bitácora en [logs/sarai.md](logs/sarai.md).
+
 ## [2026-11-26] impeccable | PRODUCT.md confirmado, DESIGN.md + design.json, hook on
 
 Ver harness/decisions.md.
