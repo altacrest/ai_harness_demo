@@ -10,12 +10,12 @@ interface Props {
   concepts: { title: string; description: string }[];
   keyTakeaways: string[];
   relatedModules: { name: string; slug: string; color: string }[];
-  /** Opt-in accessibility fixes (Tarea 4.1). Off by default so other modules render unchanged. */
+  /** Correcciones de accesibilidad opcionales (Tarea 4.1). Desactivadas por defecto para que los demás módulos no cambien. */
   accessible?: boolean;
 }
 
 const { title, subtitle, accentColor, icon, logo, videoRef, concepts, keyTakeaways, relatedModules, accessible = false } = Astro.props;
-// Decorative SVGs are hidden from assistive tech when the fixes are on.
+// Con las correcciones activas, los SVG decorativos se ocultan al lector de pantalla.
 const decorative = accessible ? 'true' : undefined;
 ---
 
@@ -191,18 +191,18 @@ const decorative = accessible ? 'true' : undefined;
     opacity: 0.4;
   }
 
-  /* Accessibility fixes (opt-in via the `accessible` prop) */
+  /* Correcciones de accesibilidad (se activan con la prop `accessible`) */
   .accessible .concept-number {
-    opacity: 1; /* 2.3:1 at 0.4 opacity; full accent is ~8:1 on Panel Slate */
+    opacity: 1; /* Con opacity 0.4 daba 2.3:1; con el acento completo da ~8:1 sobre Panel Slate */
   }
 
-  /* Header: logo on its own line under the back link, not floating beside it */
+  /* Header: el logo va en su propia línea, debajo del enlace de regreso, no flotando a su lado */
   .accessible .page-logo {
     display: block;
   }
 
   .accessible .back-link {
-    color: var(--text-secondary); /* --text-muted was 3.5:1, below AA */
+    color: var(--text-secondary); /* --text-muted daba 3.5:1, por debajo de AA */
   }
 
   .accessible a:focus-visible {
