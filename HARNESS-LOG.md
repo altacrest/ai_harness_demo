@@ -1,6 +1,6 @@
 # HARNESS-LOG — Tarea 4.1: Critique de `/omnio`
 
-**Autora:** Noemi · **Equipo:** OMNIO · **Branch:** `harness-demo-noemi` · **Fecha:** 2026-12-02
+**Autora:** Noemi Vera· **Equipo:** OMNIO · **Branch:** `harness-demo-noemi` · **Fecha:** 2026-12-02
 
 ## 1. Configuración del harness
 
@@ -31,7 +31,7 @@ Snapshot del informe: `.impeccable/critique/2026-12-02T13-21-03Z__src-pages-omni
 | P2 | "Conclusiones" repite los conceptos; cards con hover sin ser clicables | `omnio.astro`, `ProductPage.astro` |
 | P2 | Accesibilidad: contraste de "01–05" (2.3:1), sin `:focus-visible`, `alt` del logo duplica el H1, SVG decorativos expuestos al lector de pantalla, back link en `--text-muted` (3.5:1) | `ProductPage.astro` |
 
-## 4. Correcciones aplicadas (4)
+## 4. Correcciones aplicadas (6)
 
 Decisión de alcance: **solo afectar OMNIO**. `ProductPage.astro` es compartido, así que añadí un prop opcional
 `accessible` (por defecto `false`). Solo `omnio.astro` lo activa; los otros 5 módulos renderizan igual que antes.
@@ -42,17 +42,19 @@ Decisión de alcance: **solo afectar OMNIO**. `ProductPage.astro` es compartido,
 | 2 | Foco visible por teclado | Sin estilos `:focus-visible` en todo `src/` | Contorno de 2px con el color del módulo en los enlaces de la página |
 | 3 | `alt` del logo | `alt="OMNIO — OmniOrders"`, leído dos veces con el H1 | `alt=""` (decorativo: el H1 ya nombra el módulo) |
 | 4 | Elementos decorativos | Flecha, checks y puntos de color expuestos al lector de pantalla | `aria-hidden="true"` en los 9 elementos decorativos |
+| 5 | Header desalineado (P1) | El logo flotaba arriba a la derecha del enlace "← Dashboard" | El logo va en su propia línea, debajo del enlace y alineado a la izquierda (`display: block`) |
+| 6 | Contraste del enlace "← Dashboard" | `--text-muted` → 3.5:1 (prohibido por `DESIGN.md` para texto legible) | `--text-secondary` → ~7:1 (pasa AA) |
 
 **Verificación:**
 - `npm run build` compila sin errores.
 - El HTML de `/omnio` lleva `class="product-page accessible"`, `alt=""` y 9 `aria-hidden="true"`. El de `/core` no cambió.
 - Al repetir `impeccable detect` en `/omnio`, ya no aparece el hallazgo `low-contrast` de `.concept-number`.
+- Capturas con `impeccable shot` a 1440px y 390px: el header de `/omnio` queda alineado; `/core` mantiene el diseño anterior (sirve de "antes").
 
 ## 5. Hallazgos descartados o pendientes, y por qué
 
 | Hallazgo | Decisión | Motivo |
 |---|---|---|
-| Contraste del back link (3.5:1) | Pendiente | Va junto con el arreglo del header (P1), que no entró en el alcance elegido. Siguiente candidato. |
 | Cifras "99.99% SLA" y "zero-error" | Pendiente, requiere confirmación | Cambiar afirmaciones del producto necesita confirmación del equipo; `PRODUCT.md` solo confirma "99.97% de entregas a tiempo". |
 | Módulos relacionados y "Conclusiones" redundante | Pendiente | Son cambios de contenido y estructura (`shape`/`distill`), más grandes que esta tarea. |
 | Fuente Inter (`overused-font`) | Descartado | `DESIGN.md` elige Inter a propósito; es una decisión de marca, no un error. |
