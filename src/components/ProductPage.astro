@@ -10,21 +10,25 @@ interface Props {
   concepts: { title: string; description: string }[];
   keyTakeaways: string[];
   relatedModules: { name: string; slug: string; color: string }[];
+  /** Correcciones de accesibilidad opcionales (Tarea 4.1). Desactivadas por defecto para que los demás módulos no cambien. */
+  accessible?: boolean;
 }
 
-const { title, subtitle, accentColor, icon, logo, videoRef, concepts, keyTakeaways, relatedModules } = Astro.props;
+const { title, subtitle, accentColor, icon, logo, videoRef, concepts, keyTakeaways, relatedModules, accessible = false } = Astro.props;
+// Con las correcciones activas, los SVG decorativos se ocultan al lector de pantalla.
+const decorative = accessible ? 'true' : undefined;
 ---
 
-<div class="product-page" style={`--page-accent: ${accentColor};`}>
+<div class:list={["product-page", { accessible }]} style={`--page-accent: ${accentColor};`}>
   <header class="page-header">
     <a href="/" class="back-link">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden={decorative}>
         <path d="M19 12H5M12 19l-7-7 7-7"/>
       </svg>
       Dashboard
     </a>
     {logo ? (
-      <img src={logo} alt={title} class="page-logo" />
+      <img src={logo} alt={accessible ? "" : title} class="page-logo" />
     ) : (
       <div class="page-icon" set:html={icon} />
     )}
@@ -56,7 +60,7 @@ const { title, subtitle, accentColor, icon, logo, videoRef, concepts, keyTakeawa
     <ul class="takeaway-list">
       {keyTakeaways.map(t => (
         <li>
-          <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
+          <svg viewBox="0 0 24 24" fill="none" width="18" height="18" aria-hidden={decorative}>
             <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <span>{t}</span>
@@ -70,7 +74,7 @@ const { title, subtitle, accentColor, icon, logo, videoRef, concepts, keyTakeawa
     <div class="related-grid">
       {relatedModules.map(m => (
         <a href={`/${m.slug}`} class="related-link" style={`--rel-color: ${m.color};`}>
-          <span class="related-dot"></span>
+          <span class="related-dot" aria-hidden={decorative}></span>
           {m.name}
         </a>
       ))}
@@ -185,6 +189,26 @@ const { title, subtitle, accentColor, icon, logo, videoRef, concepts, keyTakeawa
     font-weight: 600;
     color: var(--page-accent);
     opacity: 0.4;
+  }
+
+  /* Correcciones de accesibilidad (se activan con la prop `accessible`) */
+  .accessible .concept-number {
+    opacity: 1; /* Con opacity 0.4 daba 2.3:1; con el acento completo da ~8:1 sobre Panel Slate */
+  }
+
+  /* Header: el logo va en su propia línea, debajo del enlace de regreso, no flotando a su lado */
+  .accessible .page-logo {
+    display: block;
+  }
+
+  .accessible .back-link {
+    color: var(--text-secondary); /* --text-muted daba 3.5:1, por debajo de AA */
+  }
+
+  .accessible a:focus-visible {
+    outline: 2px solid var(--page-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 
   .concept-card h3 {
