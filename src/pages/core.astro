@@ -1,6 +1,98 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductPage from '../components/ProductPage.astro';
+
+const coreExtensions = [
+  {
+    name: 'SHELFTER',
+    role: 'Inventario Móvil y BOPIS',
+    logo: '/logos/shelfter.svg',
+    accentColor: '#66BB6A',
+    description:
+      'App móvil de warehouse para escaneo de barcode, conteo cíclico y picking desde smartphones o handhelds ruggedizados. Sincroniza visibilidad en tiempo real y habilita Click and Collect (BOPIS) con bloqueo instantáneo de stock en CORE.',
+    connection: 'Sincronización de piso y stock multicanal con el WMS CORE',
+  },
+  {
+    name: 'TEMPLATEMAKR',
+    role: 'Etiquetado Conforme',
+    logo: '/logos/templatemakr.svg',
+    accentColor: '#ddb897',
+    description:
+      'Generación automatizada de documentos y etiquetas conformes a escala. Produce etiquetas SSCC, GS1 y LTL al instante para despachos B2B y 3PL sin añadir latencia al flujo de empaque en CORE.',
+    connection: 'Emisión automática en estaciones de packing y despacho de CORE',
+  },
+  {
+    name: 'ENDZONE',
+    role: 'Last-Mile Dock-to-Door',
+    logo: '/logos/endzone.svg',
+    accentColor: '#4FC3F7',
+    description:
+      'Enrutamiento last-mile hub-to-truck y orquestación de entregas. Extiende la trazabilidad desde que la carga sale del muelle de CORE hasta el hub final y la puerta del cliente.',
+    connection: 'Continuidad de tracking desde el dock de salida del centro de distribución',
+  },
+  {
+    name: 'FLUACY',
+    role: 'Forecasting Predictivo',
+    logo: '/logos/fluacy.svg',
+    accentColor: '#97ddd2',
+    description:
+      'Motor de forecasting de demanda con ML y posicionamiento predictivo de stock. Impulsa estrategias de put-away inteligente y planificación localizada para pre-posicionar inventario cerca del consumidor.',
+    connection: 'Sugerencias de reabastecimiento y ubicación anticipada dentro de CORE',
+  },
+  {
+    name: 'PROXIMITY',
+    role: 'Georouting de Nodos',
+    logo: '/logos/proximity.svg',
+    accentColor: '#7db4e8',
+    description:
+      'Enrutamiento inteligente por geolocalización para elegir el centro de distribución óptimo. Evalúa cercanía e inventario disponible para asignar cada orden al nodo CORE con menor costo y tiempo de tránsito.',
+    connection: 'Balanceo de órdenes entre múltiples almacenes y tenants en CORE',
+  },
+  {
+    name: 'OMNIVENDE',
+    role: 'Marketplace Multi-Vendor',
+    logo: '/logos/omnivende.svg',
+    accentColor: '#b497dd',
+    description:
+      'Plataforma marketplace multi-vendor con storefronts por vendedor y checkout único. Se conecta de forma nativa al stack de fulfillment de CORE para operar pedidos de múltiples sellers bajo reglas 3PL.',
+    connection: 'Inyección directa de órdenes multi-seller al flujo multi-tenant de CORE',
+  },
+];
+
+const operationalStages = [
+  {
+    step: '01',
+    title: 'Recepción y Put-Away',
+    modules: ['ION', 'CORE', 'FLUACY'],
+    summary:
+      'Ingreso de inventario al centro de distribución, validación contra ASN y ubicación inteligente guiada por rotación y demanda.',
+    monitoring: 'Control de discrepancias de cantidad, lotes y cumplimiento de ventanas de recibo.',
+  },
+  {
+    step: '02',
+    title: 'Control de Stock e Inventario',
+    modules: ['CORE', 'SHELFTER', 'OMNIO'],
+    summary:
+      'Visibilidad en tiempo real por cliente y bodega con conteos móviles, bloqueo instantáneo para BOPIS y sincronización multicanal.',
+    monitoring: 'Detección temprana de quiebres de stock, ajustes auditados y reservas activas.',
+  },
+  {
+    step: '03',
+    title: 'Picking, Packing y Facturación',
+    modules: ['CORE', 'EDGE', 'TEMPLATEMAKR'],
+    summary:
+      'Ejecución coordinada entre operadores y robótica (ASRS/AMR), emisión de etiquetas SSCC/GS1/LTL y captura de eventos facturables.',
+    monitoring: 'Supervisión de SLA por cliente 3PL, cuellos de botella en estación y eventos de billing.',
+  },
+  {
+    step: '04',
+    title: 'Despacho y Trazabilidad',
+    modules: ['CORE', 'XENVIO', 'ENDZONE', 'AI'],
+    summary:
+      'Rate shopping multi-carrier, entrega dock-to-door y consolidación operativa en dashboards de inteligencia centralizada.',
+    monitoring: 'Alertas automáticas ante excepciones de tránsito, retrasos de despacho y desvíos de SLA.',
+  },
+];
 ---
 
 <BaseLayout title="CORE — Shipedge">
@@ -42,6 +134,297 @@ import ProductPage from '../components/ProductPage.astro';
       { name: 'OMNIO', slug: 'omnio', color: '#7db4e8' },
       { name: 'EDGE', slug: 'edge', color: '#66BB6A' },
       { name: 'XENVIO', slug: 'xenvio', color: '#ddb897' },
+      { name: 'ION', slug: 'ion', color: '#b497dd' },
+      { name: 'AI', slug: 'ai', color: '#97ddd2' },
     ]}
-  />
+  >
+    <section class="core-extensions" aria-labelledby="core-extensions-heading">
+      <div class="section-intro">
+        <h2 id="core-extensions-heading" class="core-section-heading">
+          Submódulos y Ecosistema Extendido en CORE
+        </h2>
+        <p class="section-description">
+          Además de los seis pilares principales de NOVACREST, CORE se extiende con herramientas especializadas para operación en piso, etiquetado conforme, última milla y demanda predictiva.
+        </p>
+      </div>
+
+      <div class="extensions-grid">
+        {coreExtensions.map((ext) => (
+          <article class="extension-card" style={`--ext-accent: ${ext.accentColor};`}>
+            <div class="extension-glow" aria-hidden="true"></div>
+            <div class="extension-header">
+              <img src={ext.logo} alt={`Logo de ${ext.name}`} class="extension-logo" loading="lazy" />
+              <span class="extension-role">{ext.role}</span>
+            </div>
+            <h3 class="extension-name">{ext.name}</h3>
+            <p class="extension-description">{ext.description}</p>
+            <p class="extension-connection">{ext.connection}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="core-flow" aria-labelledby="core-flow-heading">
+      <div class="section-intro">
+        <h2 id="core-flow-heading" class="core-section-heading">
+          Ciclo Operativo y Supervisión en Tiempo Real
+        </h2>
+        <p class="section-description">
+          Cómo orquesta CORE el flujo completo dentro del centro de distribución y qué excepciones operativas monitorea en cada etapa junto al resto del ecosistema.
+        </p>
+      </div>
+
+      <ol class="flow-list">
+        {operationalStages.map((stage) => (
+          <li class="flow-stage">
+            <div class="stage-meta">
+              <span class="stage-step">{stage.step}</span>
+              <div class="stage-modules" aria-label="Módulos participantes">
+                {stage.modules.map((mod) => (
+                  <span class="stage-module-tag">{mod}</span>
+                ))}
+              </div>
+            </div>
+            <h3 class="stage-title">{stage.title}</h3>
+            <p class="stage-summary">{stage.summary}</p>
+            <p class="stage-monitoring">
+              <span class="monitoring-label">Monitoreo y alertas:</span> {stage.monitoring}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </ProductPage>
 </BaseLayout>
+
+<style>
+  :global(::selection) {
+    background: color-mix(in srgb, #4FC3F7 28%, transparent);
+    color: var(--text-primary);
+  }
+
+  .core-extensions,
+  .core-flow {
+    margin-top: 3rem;
+  }
+
+  .section-intro {
+    margin-bottom: 1.25rem;
+  }
+
+  .core-section-heading {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .section-description {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 68ch;
+  }
+
+  .extensions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .extension-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.75rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition:
+      border-color 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+      background-color 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+      transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+      box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .extension-card:hover {
+    border-color: var(--ext-accent);
+    background: var(--bg-card-hover);
+    transform: translateY(-4px);
+    box-shadow:
+      0 8px 40px rgba(0, 0, 0, 0.4),
+      0 0 60px color-mix(in srgb, var(--ext-accent) 10%, transparent);
+  }
+
+  .extension-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--ext-accent), transparent);
+    opacity: 0;
+    transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .extension-card:hover .extension-glow {
+    opacity: 1;
+  }
+
+  .extension-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    min-height: 28px;
+    flex-wrap: wrap;
+  }
+
+  .extension-logo {
+    height: 24px;
+    width: auto;
+    max-width: 132px;
+    object-fit: contain;
+    filter: brightness(1.45) saturate(1.05);
+    transition: filter 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .extension-card:hover .extension-logo {
+    filter: brightness(1.6) saturate(1.1);
+  }
+
+  .extension-role {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    color: var(--ext-accent);
+    background: color-mix(in srgb, var(--ext-accent) 12%, var(--bg-secondary));
+    border: 1px solid color-mix(in srgb, var(--ext-accent) 30%, transparent);
+  }
+
+  .extension-name {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-primary);
+  }
+
+  .extension-description {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    flex: 1;
+  }
+
+  .extension-connection {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .flow-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .flow-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .flow-stage:hover {
+    border-color: var(--page-accent, #4FC3F7);
+  }
+
+  .stage-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .stage-step {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--page-accent, #4FC3F7);
+  }
+
+  .stage-modules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .stage-module-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+  }
+
+  .stage-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .stage-summary {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    flex: 1;
+  }
+
+  .stage-monitoring {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .monitoring-label {
+    color: var(--page-accent, #4FC3F7);
+    font-weight: 600;
+  }
+
+  :global(a:focus-visible) {
+    outline: 2px solid var(--page-accent, #4FC3F7);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 768px) {
+    .extensions-grid,
+    .flow-list {
+      grid-template-columns: 1fr;
+    }
+
+    .extension-card {
+      padding: 1.25rem;
+    }
+  }
+</style>
