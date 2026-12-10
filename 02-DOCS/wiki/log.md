@@ -1,5 +1,9 @@
 # Wiki Log
 
+## [2026-12-10] logs | Tarea 4.1: critique de /ion (equipo ION)
+
+Agregada bitácora [logs/mijael.md](logs/mijael.md) e indexada en [index.md](index.md). El código y `HARNESS-LOG.md` van en el PR hacia `main`.
+
 ## [2026-11-26] impeccable | PRODUCT.md confirmado, DESIGN.md + design.json, hook on
 
 Ver harness/decisions.md.
