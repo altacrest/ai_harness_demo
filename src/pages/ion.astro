@@ -141,8 +141,25 @@ const connects = [
     display: block;
   }
 
+  /* P2: "← Dashboard" en --text-muted daba 3.55:1; con --text-secondary da 7.02:1 (AA). */
+  .ion-page :global(.back-link) {
+    color: var(--text-secondary);
+  }
+
+  /* P2: los números 01–05 al 40% de opacidad daban 2.20:1; con el acento completo pasan AA. */
+  .ion-page :global(.concept-number) {
+    opacity: 1;
+  }
+
   /* P2: reservar espacio para el número y que no choque con el título en móvil. */
   .ion-page :global(.concept-card h3) {
     padding-right: 2.25rem;
+  }
+
+  /* P2: foco de teclado visible y del color de ION (antes, solo el anillo por defecto del navegador). */
+  .ion-page :global(a:focus-visible) {
+    outline: 2px solid var(--page-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 </style>
