@@ -1,49 +1,138 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductPage from '../components/ProductPage.astro';
+
+// Tarea 4.1 (critique de /ion): todas las correcciones viven en esta página.
+// ProductPage.astro es compartido por los 6 módulos, así que no se toca: los estilos
+// de abajo solo aplican dentro de .ion-page y el resto de módulos se ve igual que antes.
+
+// "Qué conecta ION": todo sale del contenido que ya tenía esta página; no se añaden datos nuevos.
+const connects = [
+  {
+    label: 'Conecta',
+    items: ['ERPs legacy', 'Maquinaria de warehouse', 'Aplicaciones cloud', 'Agentes de IA'],
+  },
+  {
+    label: 'Se activa con',
+    items: ['Eventos', 'Webhooks', 'Triggers'],
+  },
+  {
+    label: 'Genera',
+    items: ['Conectores de API', 'PDFs: facturas, packing slips, manifiestos', 'Widgets embebibles'],
+  },
+];
 ---
 
 <BaseLayout
   title="ION — iond.ai"
   description="ION (iond.ai): la plataforma de integración AI-native de NOVACREST. Conecta ERPs legacy, maquinaria de warehouse, aplicaciones cloud y agentes de IA con ionFlow, ionMind e ionCLI."
 >
-  <ProductPage
-    title="ION — iond.ai"
-    subtitle="La plataforma de integración AI-native del ecosistema NOVACREST. Reúne ionMind, ionFlow e ionCLI: una integración se construye una vez y se invoca desde cualquier sistema."
-    accentColor="#b497dd"
-    logo="/logos/ion.svg"
-    concepts={[
-      {
-        title: 'Visual Flows (ionFlow)',
-        description: 'Motor de workflows visuales para crear integraciones arrastrando y soltando. Conecta ERPs legacy, maquinaria de warehouse, aplicaciones cloud modernas y agentes de IA.'
-      },
-      {
-        title: 'Auto-API Reading (ionMind)',
-        description: 'ionMind lee la documentación de una API y genera a partir de ella el conector para integrarla.'
-      },
-      {
-        title: 'Headless Daemon (iond)',
-        description: 'Servicio headless que corre de forma permanente. Procesa eventos, webhooks y triggers sin intervención manual.'
-      },
-      {
-        title: 'PDFs dinámicos y widgets',
-        description: 'Generación dinámica de documentos PDF (facturas, packing slips, manifiestos) y widgets embebibles que se integran en cualquier interfaz existente.'
-      },
-      {
-        title: 'Interoperabilidad',
-        description: 'Una capa de traducción entre sistemas legacy e infraestructura moderna, para que sistemas incompatibles puedan intercambiar datos.'
-      },
-    ]}
-    keyTakeaways={[
-      'ION es la capa de integración del ecosistema: une sistemas que no fueron hechos para hablar entre sí',
-      'ionFlow diseña la integración, ionMind genera los conectores e iond la ejecuta como servicio',
-      'Funciona por eventos: webhooks y triggers activan los flujos sin intervención manual',
-      'Además de mover datos, produce documentos operativos y widgets embebibles',
-    ]}
-    relatedModules={[
-      { name: 'OMNIO', slug: 'omnio', color: '#7db4e8' },
-      { name: 'AI', slug: 'ai', color: '#97ddd2' },
-      { name: 'CORE', slug: 'core', color: '#4FC3F7' },
-    ]}
-  />
+  <div class="ion-page">
+    <ProductPage
+      title="ION — iond.ai"
+      subtitle="La plataforma de integración AI-native del ecosistema NOVACREST. Reúne ionMind, ionFlow e ionCLI: una integración se construye una vez y se invoca desde cualquier sistema."
+      accentColor="#b497dd"
+      logo="/logos/ion.svg"
+      concepts={[
+        {
+          title: 'Visual Flows (ionFlow)',
+          description: 'Motor de workflows visuales para crear integraciones arrastrando y soltando. Conecta ERPs legacy, maquinaria de warehouse, aplicaciones cloud modernas y agentes de IA.'
+        },
+        {
+          title: 'Auto-API Reading (ionMind)',
+          description: 'ionMind lee la documentación de una API y genera a partir de ella el conector para integrarla.'
+        },
+        {
+          title: 'Headless Daemon (iond)',
+          description: 'Servicio headless que corre de forma permanente. Procesa eventos, webhooks y triggers sin intervención manual.'
+        },
+        {
+          title: 'PDFs dinámicos y widgets',
+          description: 'Generación dinámica de documentos PDF (facturas, packing slips, manifiestos) y widgets embebibles que se integran en cualquier interfaz existente.'
+        },
+        {
+          title: 'Interoperabilidad',
+          description: 'Una capa de traducción entre sistemas legacy e infraestructura moderna, para que sistemas incompatibles puedan intercambiar datos.'
+        },
+      ]}
+      keyTakeaways={[
+        'ION es la capa de integración del ecosistema: une sistemas que no fueron hechos para hablar entre sí',
+        'ionFlow diseña la integración, ionMind genera los conectores e iond la ejecuta como servicio',
+        'Funciona por eventos: webhooks y triggers activan los flujos sin intervención manual',
+        'Además de mover datos, produce documentos operativos y widgets embebibles',
+      ]}
+      relatedModules={[
+        { name: 'OMNIO', slug: 'omnio', color: '#7db4e8' },
+        { name: 'AI', slug: 'ai', color: '#97ddd2' },
+        { name: 'CORE', slug: 'core', color: '#4FC3F7' },
+      ]}
+    >
+      <section class="ion-connects" aria-labelledby="ion-connects-title">
+        <h2 id="ion-connects-title" class="ion-connects-title">Qué conecta ION</h2>
+        <dl class="ion-connects-grid">
+          {connects.map(group => (
+            <div class="ion-connects-group">
+              <dt>{group.label}</dt>
+              {group.items.map(item => <dd>{item}</dd>)}
+            </div>
+          ))}
+        </dl>
+      </section>
+    </ProductPage>
+  </div>
 </BaseLayout>
+
+<style>
+  /* "Qué conecta ION" sube justo debajo de la cabecera (el slot de ProductPage va al final del DOM). */
+  .ion-page :global(.product-page) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ion-page :global(.page-header) { order: 0; }
+  .ion-connects { order: 1; margin-bottom: 3rem; }
+  .ion-page :global(.concepts-grid) { order: 2; }
+  .ion-page :global(.takeaways) { order: 3; }
+  .ion-page :global(.related) { order: 4; }
+
+  .ion-connects-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .ion-connects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .ion-connects-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-top: 2px solid var(--page-accent);
+    border-radius: var(--radius-sm);
+  }
+
+  .ion-connects-group dt {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--page-accent);
+    margin-bottom: 0.25rem;
+  }
+
+  .ion-connects-group dd {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+</style>
