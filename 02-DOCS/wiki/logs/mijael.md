@@ -39,4 +39,4 @@
 - Las capturas van adjuntas en el PR de código.
 
 ## Referencia a PR
-- PR de código de la Tarea 4.1 (pendiente de número).
+- PR #5 en altacrest/ai_harness_demo: https://github.com/altacrest/ai_harness_demo/pull/5
