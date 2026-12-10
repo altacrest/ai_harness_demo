@@ -135,4 +135,14 @@ const connects = [
     line-height: 1.5;
     color: var(--text-secondary);
   }
+
+  /* P1: el logo iba en la misma línea que "← Dashboard"; ahora va en su propia línea, debajo. */
+  .ion-page :global(.page-logo) {
+    display: block;
+  }
+
+  /* P2: reservar espacio para el número y que no choque con el título en móvil. */
+  .ion-page :global(.concept-card h3) {
+    padding-right: 2.25rem;
+  }
 </style>
