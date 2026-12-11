@@ -84,6 +84,35 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <span class="metric-value">99.97%</span>
             <span class="metric-label">Tasa de entrega a tiempo</span>
           </div>
+          <div class="metric">
+            <span class="metric-value">50+</span>
+            <span class="metric-label">Carriers integrados (XENVIO)</span>
+          </div>
+          <div class="metric">
+            <span class="metric-value">10+</span>
+            <span class="metric-label">Productos integrados</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Tecnologías</h2>
+        <p>Stack técnico sobre el que corre el ecosistema.</p>
+        <div class="tags">
+          <span class="tag">Go</span>
+          <span class="tag">Dragonfly</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">Python</span>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Certificaciones</h2>
+        <div class="module-item" style="--m-color: #97ddd2;">
+          <span class="cert-badge">ISO 27001</span>
+          <div>
+            Seguridad de la información certificada en <strong>AI — Novacrest Intelligence</strong>.
+          </div>
         </div>
       </section>
     </div>
@@ -193,6 +222,33 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .metric-label {
     font-size: 0.75rem;
     color: var(--text-muted);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+  }
+
+  /* same chip as ProductCard .tag (DESIGN.md: Chips) */
+  .tag {
+    font-size: 0.7rem;
+    font-weight: 500;
+    font-family: var(--font-mono);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.05);
+    color: var(--text-muted);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .cert-badge {
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: var(--m-color);
+    white-space: nowrap;
   }
 
   @media (max-width: 480px) {
