@@ -1,5 +1,9 @@
 # Wiki Log
 
+## [2026-12-10] logs | Tarea 4.1 de Matias Goyzueta documentada
+
+Agregado `logs/matiasgoyzueta.md`: critique con impeccable sobre ProductCard y ProductPage, hallazgos aplicados y descartados, y aprendizajes. Indexado en `index.md` (sección logs). PR de código pendiente hacia `main`.
+
 ## [2026-11-26] impeccable | PRODUCT.md confirmado, DESIGN.md + design.json, hook on
 
 Ver harness/decisions.md.
