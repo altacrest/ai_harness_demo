@@ -1,5 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Stack técnico tomado solo de lo que ya documentan las páginas de cada módulo.
+// No se agregan tecnologías sin fuente (PRODUCT.md, principio 3).
+const techStack = [
+  { module: 'OMNIO', color: '#7db4e8', items: ['Go', 'Dragonfly'] },
+  { module: 'ION', color: '#b497dd', items: ['ionFlow', 'ionMind', 'ionCLI', 'iond'] },
+  { module: 'AI', color: '#97ddd2', items: ['Fluacy', 'Edge AI', '@novacrest/sdk'] },
+  { module: 'EDGE', color: '#66BB6A', items: ['Shelfter', 'ASRS', 'AMR'] },
+  { module: 'CORE', color: '#4FC3F7', items: ['ASRS', 'AMR'] },
+];
 ---
 
 <BaseLayout title="Acerca">
@@ -41,7 +51,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <div class="module-item" style="--m-color: #ddb897;">
             <img src="/logos/xenvio.svg" alt="Xenvio" class="module-logo" />
             <div>
-              <strong>XENVIO</strong> — Multi-carrier rate shopping y labels. 50+ carriers, 100M+ labels generadas.
+              <strong>XENVIO</strong> — Multi-carrier rate shopping y labels. <span class="num">50+</span> carriers, <span class="num">100M+</span> labels generadas.
             </div>
           </div>
           <div class="module-item" style="--m-color: #b497dd;">
@@ -57,7 +67,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </div>
           </div>
           <div class="module-item" style="--m-color: #97ddd2;">
-            <img src="/logos/novacrest.svg" alt="Novacrest" class="module-logo" />
+            <img src="/logos/novacrest.svg" alt="NOVACREST" class="module-logo" />
             <div>
               <strong>AI — Novacrest Intelligence</strong> — BI centralizado, ML forecasting, Edge AI, ISO 27001.
             </div>
@@ -84,6 +94,43 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <span class="metric-value">99.97%</span>
             <span class="metric-label">Tasa de entrega a tiempo</span>
           </div>
+          <div class="metric">
+            <span class="metric-value">10+</span>
+            <span class="metric-label">Productos integrados</span>
+          </div>
+          <div class="metric">
+            <span class="metric-value">50+</span>
+            <span class="metric-label">Carriers (XENVIO)</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Tecnologías</h2>
+        <p>Las piezas técnicas sobre las que se construye cada módulo del ecosistema.</p>
+        <ul class="tech-list">
+          {techStack.map(row => (
+            <li class="tech-row" style={`--m-color: ${row.color};`}>
+              <span class="tech-module">
+                <span class="tech-dot"></span>
+                {row.module}
+              </span>
+              <span class="tech-chips">
+                {row.items.map(item => <span class="tag">{item}</span>)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Certificaciones</h2>
+        <div class="cert">
+          <span class="cert-code">ISO 27001</span>
+          <p>
+            Seguridad de la información certificada en <strong>Novacrest Intelligence</strong>,
+            la capa de inteligencia del módulo AI.
+          </p>
         </div>
       </section>
     </div>
@@ -123,7 +170,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .block h2 {
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     font-weight: 700;
     color: var(--text-primary);
     margin-bottom: 0.75rem;
@@ -157,6 +204,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     line-height: 1.5;
   }
 
+  .module-item strong {
+    letter-spacing: 0.05em;
+    color: var(--text-primary);
+  }
+
+  .num {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
   .module-logo {
     height: 24px;
     width: auto;
@@ -167,7 +225,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   .metrics {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 1rem;
     margin-top: 0.5rem;
   }
@@ -184,7 +242,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .metric-value {
-    font-size: 1.5rem;
+    font-size: 2rem;
     font-weight: 800;
     font-family: var(--font-mono);
     color: var(--accent-green);
@@ -192,12 +250,104 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   .metric-label {
     font-size: 0.75rem;
+    font-weight: 600;
     color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* Tecnologías */
+  .tech-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .tech-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+  }
+
+  .tech-module {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 6.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text-primary);
+  }
+
+  .tech-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--m-color);
+  }
+
+  .tech-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tag {
+    font-size: 0.7rem;
+    font-weight: 500;
+    font-family: var(--font-mono);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-secondary);
+  }
+
+  /* Certificaciones */
+  .cert {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+  }
+
+  .cert-code {
+    font-family: var(--font-mono);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--accent-cyan);
+    white-space: nowrap;
+  }
+
+  .cert p {
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    .metrics {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 
   @media (max-width: 480px) {
     .metrics {
       grid-template-columns: 1fr;
+    }
+    .tech-row,
+    .cert {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
     }
   }
 </style>

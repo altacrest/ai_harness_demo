@@ -46,7 +46,6 @@ const { title, description = 'Plataforma de aprendizaje sobre harnesses, skills 
   :root {
     /* NOVACREST palette - dark elegant */
     --bg-primary: #0a0a0f;
-    --bg-secondary: #12121a;
     --bg-card: #16161f;
     --bg-card-hover: #1c1c28;
     --text-primary: #e8e6e1;
@@ -56,11 +55,8 @@ const { title, description = 'Plataforma de aprendizaje sobre harnesses, skills 
     --accent-blue: #7db4e8;
     --accent-purple: #b497dd;
     --accent-orange: #ddb897;
-    --accent-pink: #dd97b4;
     --accent-cyan: #97ddd2;
     --border-color: #2a2a35;
-    --border-glow: rgba(197, 221, 151, 0.15);
-    --shadow-card: 0 4px 24px rgba(0,0,0,0.3);
     --radius: 16px;
     --radius-sm: 8px;
     --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
@@ -91,6 +87,18 @@ const { title, description = 'Plataforma de aprendizaje sobre harnesses, skills 
   }
 
   a { color: inherit; text-decoration: none; }
+
+  /* Foco visible por teclado: anillo Signal Lime en todo el sitio.
+     Los componentes pueden sobrescribirlo con el color de su módulo. */
+  :focus-visible {
+    outline: 2px solid var(--accent-green);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent-green) 30%, transparent);
+    color: var(--text-primary);
+  }
 
   .topbar {
     display: flex;
