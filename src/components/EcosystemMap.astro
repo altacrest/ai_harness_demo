@@ -1,0 +1,459 @@
+---
+// Mapa del ecosistema NOVACREST: cómo se conectan las plataformas con los
+// servicios compartidos y con la capa de inteligencia.
+// Solo información básica (decisión de confidencialidad): sin submódulos internos.
+
+type Node = {
+  id: string;
+  name: string;
+  role: string;
+  accent: string;
+  logo?: string;
+  chip?: string;
+};
+
+const platforms: Node[] = [
+  { id: 'core', name: 'CORE', role: 'WMS para centros de distribución y 3PLs', accent: '#4FC3F7', logo: '/logos/core.svg' },
+  { id: 'omnio', name: 'OMNIO', role: 'Gestión distribuida de órdenes', accent: '#7db4e8', logo: '/logos/omnio.svg' },
+];
+
+const services: Node[] = [
+  { id: 'xenvio', name: 'XENVIO', role: 'Rate shopping multi-carrier y labels', accent: '#ddb897', logo: '/logos/xenvio.svg' },
+  { id: 'ion', name: 'ION', role: 'Plataforma de integración', accent: '#b497dd', logo: '/logos/ion.svg' },
+  { id: 'edge', name: 'EDGE', role: 'Ejecución de warehouse y manejo de materiales', accent: '#66BB6A', logo: '/logos/edge.svg', chip: 'SHELFTER' },
+];
+
+const intelligence: Node = {
+  id: 'ai', name: 'AI', role: 'BI, ML forecasting y Edge AI', accent: '#97ddd2', chip: 'FLUACY',
+};
+
+const links = [
+  { from: 'core', to: 'xenvio', label: 'Envíos: carriers y labels' },
+  { from: 'core', to: 'ion', label: 'Integraciones y facturación de clientes' },
+  { from: 'core', to: 'edge', label: 'Ejecución en el almacén' },
+  { from: 'core', to: 'ai', label: 'Datos operativos para forecasting e insights' },
+  { from: 'omnio', to: 'xenvio', label: 'Envíos desde varias ubicaciones' },
+  { from: 'omnio', to: 'ion', label: 'Canales de venta' },
+  { from: 'omnio', to: 'edge', label: 'Inventario por ubicación y catálogo' },
+  { from: 'omnio', to: 'ai', label: 'Datos operativos para forecasting e insights' },
+];
+
+const all = [...platforms, ...services, intelligence];
+const byId = Object.fromEntries(all.map((n) => [n.id, n]));
+const accentOf = Object.fromEntries(all.map((n) => [n.id, n.accent]));
+---
+
+<section class="eco" aria-labelledby="eco-title">
+  <h2 id="eco-title" class="eco-heading">Cómo encaja el ecosistema</h2>
+  <p class="eco-intro">
+    CORE y OMNIO son las plataformas. XENVIO, ION y EDGE son servicios compartidos que usan las dos.
+    AI analiza los datos de ambas.
+  </p>
+
+  <div class="eco-map" data-eco-map data-links={JSON.stringify(links.map(({ from, to }) => ({ from, to, accent: accentOf[from] })))}>
+    <svg class="eco-lines" aria-hidden="true" focusable="false"></svg>
+
+    <div class="eco-col eco-col--platforms">
+      <p class="eco-col-label">Plataformas</p>
+      <div class="eco-col-nodes">
+      {platforms.map((n) => (
+        <a href={`/${n.id}`} class="eco-node eco-node--platform" data-node={n.id} style={`--node-accent: ${n.accent};`}>
+          <span class="eco-node-head">
+            <span class="eco-node-name">{n.name}</span>
+            {n.logo && <img src={n.logo} alt="" class="eco-node-logo" />}
+          </span>
+          <span class="eco-node-role">{n.role}</span>
+        </a>
+      ))}
+      </div>
+    </div>
+
+    <div class="eco-col eco-col--services">
+      <p class="eco-col-label">Servicios compartidos</p>
+      <div class="eco-col-nodes">
+      {services.map((n) => (
+        <a href={`/${n.id}`} class="eco-node" data-node={n.id} style={`--node-accent: ${n.accent};`}>
+          <span class="eco-node-head">
+            <span class="eco-node-name">{n.name}</span>
+            {n.logo && <img src={n.logo} alt="" class="eco-node-logo" />}
+          </span>
+          <span class="eco-node-role">{n.role}</span>
+          {n.chip && <span class="eco-chip">{n.chip}</span>}
+        </a>
+      ))}
+      </div>
+    </div>
+
+    <div class="eco-col eco-col--ai">
+      <p class="eco-col-label">Inteligencia</p>
+      <div class="eco-col-nodes">
+      <a href={`/${intelligence.id}`} class="eco-node" data-node={intelligence.id} style={`--node-accent: ${intelligence.accent};`}>
+        <span class="eco-node-head">
+          <span class="eco-node-name">{intelligence.name}</span>
+        </span>
+        <span class="eco-node-role">{intelligence.role}</span>
+        <span class="eco-chip">{intelligence.chip}</span>
+      </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="eco-connections">
+    <h3 class="eco-connections-title">Cómo se conectan</h3>
+    <div class="eco-groups">
+      {platforms.map((p) => (
+        <div class="eco-group">
+          <p class="eco-group-title" style={`--node-accent: ${p.accent};`}>{p.name} se conecta con</p>
+          <ul class="eco-list">
+            {links.filter((l) => l.from === p.id).map((l) => (
+              <li style={`--node-accent: ${byId[l.to].accent};`}>
+                <span class="eco-dot" aria-hidden="true"></span>
+                <span><strong class="eco-list-name">{byId[l.to].name}</strong> — {l.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const map = document.querySelector<HTMLElement>('[data-eco-map]');
+
+  if (map) {
+    const svg = map.querySelector<SVGSVGElement>('.eco-lines')!;
+    const links: { from: string; to: string; accent: string }[] = JSON.parse(map.dataset.links ?? '[]');
+    const nodes = new Map<string, HTMLElement>();
+    map.querySelectorAll<HTMLElement>('[data-node]').forEach((el) => nodes.set(el.dataset.node!, el));
+
+    const paths = links.map((link) => {
+      const g = document.createElementNS(SVG_NS, 'g');
+      g.classList.add('eco-line');
+      g.dataset.from = link.from;
+      g.dataset.to = link.to;
+      g.style.setProperty('--link-accent', link.accent);
+      const path = document.createElementNS(SVG_NS, 'path');
+      const dot = document.createElementNS(SVG_NS, 'circle');
+      dot.setAttribute('r', '2.5');
+      g.append(path, dot);
+      svg.append(g);
+      return { link, path, dot, g };
+    });
+
+    const draw = () => {
+      if (getComputedStyle(svg).display === 'none') return;
+      const box = map.getBoundingClientRect();
+      svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+      for (const { link, path, dot } of paths) {
+        const a = nodes.get(link.from)!.getBoundingClientRect();
+        const b = nodes.get(link.to)!.getBoundingClientRect();
+        const toRight = b.left >= a.right;
+        const x1 = (toRight ? a.right : a.left) - box.left;
+        const x2 = (toRight ? b.left : b.right) - box.left;
+        const y1 = a.top + a.height / 2 - box.top;
+        const y2 = b.top + b.height / 2 - box.top;
+        const mid = (x1 + x2) / 2;
+        path.setAttribute('d', `M ${x1} ${y1} C ${mid} ${y1}, ${mid} ${y2}, ${x2} ${y2}`);
+        dot.setAttribute('cx', String(x2));
+        dot.setAttribute('cy', String(y2));
+      }
+    };
+
+    const setActive = (id: string | null) => {
+      map.classList.toggle('has-active', id !== null);
+      const partners = new Set<string>(id ? [id] : []);
+      for (const { link, g } of paths) {
+        const on = id !== null && (link.from === id || link.to === id);
+        g.classList.toggle('is-on', on);
+        if (on) partners.add(link.from).add(link.to);
+      }
+      nodes.forEach((el, key) => el.classList.toggle('is-on', partners.has(key)));
+    };
+
+    // When the pointer leaves, keep the highlight of a node that still has keyboard focus.
+    const focusedNode = () =>
+      (document.activeElement as HTMLElement | null)?.closest<HTMLElement>('[data-node]')?.dataset.node ?? null;
+
+    nodes.forEach((el, id) => {
+      el.addEventListener('pointerenter', () => setActive(id));
+      el.addEventListener('pointerleave', () => setActive(focusedNode()));
+      el.addEventListener('focus', () => setActive(id));
+      el.addEventListener('blur', () => setActive(null));
+    });
+
+    new ResizeObserver(draw).observe(map);
+    document.fonts?.ready.then(draw);
+    draw();
+  }
+</script>
+
+<style>
+  .eco {
+    margin: 1rem 0 3rem;
+  }
+
+  .eco-heading {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 1.25rem;
+  }
+
+  .eco-intro {
+    max-width: 640px;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    text-wrap: pretty;
+  }
+
+  /* Map */
+  .eco-map {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: 'ai platforms services';
+    column-gap: 4.5rem;
+    align-items: stretch;
+  }
+
+  .eco-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .eco-lines :global(.eco-line path) {
+    fill: none;
+    stroke: color-mix(in srgb, var(--text-muted) 55%, transparent);
+    stroke-width: 1;
+    transition: stroke 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .eco-lines :global(.eco-line circle) {
+    fill: color-mix(in srgb, var(--text-muted) 80%, transparent);
+    transition: fill 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .eco-lines :global(.eco-line) {
+    transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .has-active .eco-lines :global(.eco-line) {
+    opacity: 0.2;
+  }
+
+  .has-active .eco-lines :global(.eco-line.is-on) {
+    opacity: 1;
+  }
+
+  .has-active .eco-lines :global(.eco-line.is-on path) {
+    stroke: var(--link-accent);
+    stroke-width: 1.5;
+  }
+
+  .has-active .eco-lines :global(.eco-line.is-on circle) {
+    fill: var(--link-accent);
+  }
+
+  .eco-col {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .eco-col-nodes {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .eco-col--platforms { grid-area: platforms; }
+  .eco-col--services { grid-area: services; }
+
+  .eco-col--ai {
+    grid-area: ai;
+    padding: 1rem;
+    border: 1px dashed var(--border-color);
+    border-radius: 16px;
+  }
+
+  .eco-col-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  /* Nodes */
+  .eco-node {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1rem 1.25rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1), background 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .eco-node--platform {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .eco-node:hover,
+  .eco-node.is-on {
+    border-color: var(--node-accent);
+    background: var(--bg-card-hover);
+  }
+
+  .has-active .eco-node:not(.is-on) {
+    opacity: 0.5;
+  }
+
+  .eco-node:focus-visible {
+    outline: 2px solid var(--node-accent);
+    outline-offset: 3px;
+  }
+
+  .eco-node-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .eco-node-name {
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--node-accent);
+  }
+
+  .eco-node-logo {
+    height: 16px;
+    width: auto;
+    max-width: 96px;
+    object-fit: contain;
+  }
+
+  .eco-node-role {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    text-wrap: pretty;
+  }
+
+  .eco-chip {
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+    padding: 0.15rem 0.5rem;
+  }
+
+  /* Connections list */
+  .eco-connections {
+    margin-top: 2.5rem;
+  }
+
+  .eco-connections-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+
+  .eco-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 3rem;
+  }
+
+  .eco-group-title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--node-accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .eco-list {
+    list-style: none;
+  }
+
+  .eco-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.35rem 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    text-wrap: pretty;
+  }
+
+  .eco-dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--node-accent);
+    transform: translateY(-1px);
+  }
+
+  .eco-list-name {
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text-primary);
+  }
+
+  /* Tablet and phone: stacked, the list carries the relationships */
+  @media (max-width: 900px) {
+    .eco-map {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'platforms' 'services' 'ai';
+      row-gap: 1.75rem;
+    }
+
+    .eco-lines {
+      display: none;
+    }
+
+    .eco-col--platforms .eco-col-nodes,
+    .eco-col--services .eco-col-nodes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .eco-groups {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eco-node,
+    .eco-lines :global(.eco-line),
+    .eco-lines :global(.eco-line path),
+    .eco-lines :global(.eco-line circle) {
+      transition: none;
+    }
+  }
+</style>

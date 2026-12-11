@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductCard from '../components/ProductCard.astro';
+import EcosystemMap from '../components/EcosystemMap.astro';
 
 const products = [
   {
@@ -94,6 +95,8 @@ const products = [
       <ProductCard {...product} />
     ))}
   </section>
+
+  <EcosystemMap />
 </BaseLayout>
 
 <style>
