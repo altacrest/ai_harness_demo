@@ -9,7 +9,7 @@ interface Props {
   videoRef?: string;
   concepts: { title: string; description: string }[];
   keyTakeaways: string[];
-  relatedModules: { name: string; slug: string; color: string }[];
+  relatedModules: { name: string; slug: string; color: string; note?: string }[];
 }
 
 const { title, subtitle, accentColor, icon, logo, videoRef, concepts, keyTakeaways, relatedModules } = Astro.props;
@@ -69,10 +69,13 @@ const { title, subtitle, accentColor, icon, logo, videoRef, concepts, keyTakeawa
     <h2 class="section-heading">Módulos Relacionados</h2>
     <div class="related-grid">
       {relatedModules.map(m => (
-        <a href={`/${m.slug}`} class="related-link" style={`--rel-color: ${m.color};`}>
-          <span class="related-dot"></span>
-          {m.name}
-        </a>
+        <div class="related-item">
+          <a href={`/${m.slug}`} class="related-link" style={`--rel-color: ${m.color};`}>
+            <span class="related-dot"></span>
+            {m.name}
+          </a>
+          {m.note && <p class="related-note">{m.note}</p>}
+        </div>
       ))}
     </div>
   </section>
@@ -91,13 +94,19 @@ const { title, subtitle, accentColor, icon, logo, videoRef, concepts, keyTakeawa
     align-items: center;
     gap: 0.5rem;
     font-size: 0.85rem;
-    color: var(--text-muted);
+    color: var(--text-secondary);
     margin-bottom: 2rem;
     transition: color 0.2s;
   }
 
   .back-link:hover {
     color: var(--page-accent);
+  }
+
+  .back-link:focus-visible,
+  .related-link:focus-visible {
+    outline: 2px solid var(--page-accent);
+    outline-offset: 3px;
   }
 
   .page-header {
@@ -172,10 +181,6 @@ const { title, subtitle, accentColor, icon, logo, videoRef, concepts, keyTakeawa
     position: relative;
   }
 
-  .concept-card:hover {
-    border-color: var(--page-accent);
-  }
-
   .concept-number {
     position: absolute;
     top: 1.25rem;
@@ -184,7 +189,7 @@ const { title, subtitle, accentColor, icon, logo, videoRef, concepts, keyTakeawa
     font-size: 0.75rem;
     font-weight: 600;
     color: var(--page-accent);
-    opacity: 0.4;
+    opacity: 0.7;
   }
 
   .concept-card h3 {
@@ -249,9 +254,23 @@ const { title, subtitle, accentColor, icon, logo, videoRef, concepts, keyTakeawa
     transition: all 0.2s;
   }
 
+  .related-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    max-width: 260px;
+  }
+
   .related-link:hover {
     border-color: var(--rel-color);
     color: var(--rel-color);
+  }
+
+  .related-note {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    padding-left: 1rem;
   }
 
   .related-dot {
