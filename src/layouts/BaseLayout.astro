@@ -10,6 +10,13 @@ const { title, description = 'Plataforma de aprendizaje sobre harnesses, skills 
 <!doctype html>
 <html lang="es">
   <head>
+    <script is:inline>
+      try {
+        if (localStorage.getItem('novacrest-theme') === 'midnight') {
+          document.documentElement.dataset.theme = 'midnight';
+        }
+      } catch (_) {}
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
@@ -28,6 +35,9 @@ const { title, description = 'Plataforma de aprendizaje sobre harnesses, skills 
       <div class="nav-links">
         <a href="/" class="nav-link">Dashboard</a>
         <a href="/about" class="nav-link">Acerca</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Activar tema midnight">
+          Midnight
+        </button>
       </div>
     </nav>
     <main>
@@ -39,12 +49,41 @@ const { title, description = 'Plataforma de aprendizaje sobre harnesses, skills 
         <p class="footer-sub">Plataforma educativa · Construido con Astro</p>
       </div>
     </footer>
+    <script is:inline>
+      (function () {
+        var key = 'novacrest-theme';
+        var btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+
+        function apply(theme) {
+          var midnight = theme === 'midnight';
+          if (midnight) document.documentElement.dataset.theme = 'midnight';
+          else delete document.documentElement.dataset.theme;
+          btn.setAttribute('aria-pressed', midnight ? 'true' : 'false');
+          btn.setAttribute('aria-label', midnight ? 'Volver al tema night' : 'Activar tema midnight');
+          btn.textContent = midnight ? 'Night' : 'Midnight';
+        }
+
+        var saved = 'night';
+        try {
+          saved = localStorage.getItem(key) === 'midnight' ? 'midnight' : 'night';
+        } catch (_) {}
+        apply(saved);
+
+        btn.addEventListener('click', function () {
+          var next = document.documentElement.dataset.theme === 'midnight' ? 'night' : 'midnight';
+          try { localStorage.setItem(key, next); } catch (_) {}
+          apply(next);
+        });
+      })();
+    </script>
   </body>
 </html>
 
 <style is:global>
   :root {
-    /* NOVACREST palette - dark elegant */
+    color-scheme: dark;
+    /* NOVACREST palette - Night Deck */
     --bg-primary: #0a0a0f;
     --bg-secondary: #12121a;
     --bg-card: #16161f;
@@ -61,10 +100,26 @@ const { title, description = 'Plataforma de aprendizaje sobre harnesses, skills 
     --border-color: #2a2a35;
     --border-glow: rgba(197, 221, 151, 0.15);
     --shadow-card: 0 4px 24px rgba(0,0,0,0.3);
+    --topbar-bg: rgba(10, 10, 15, 0.85);
     --radius: 16px;
     --radius-sm: 8px;
     --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+  }
+
+  html[data-theme="midnight"] {
+    /* Midnight: otra noche, azul, sin fondo claro */
+    --bg-primary: #071018;
+    --bg-secondary: #0c1826;
+    --bg-card: #102033;
+    --bg-card-hover: #173049;
+    --text-primary: #e7eef6;
+    --text-secondary: #a3b4c8;
+    --text-muted: #7d90a6;
+    --border-color: #24384f;
+    --border-glow: rgba(125, 180, 232, 0.2);
+    --shadow-card: 0 4px 24px rgba(2, 8, 18, 0.45);
+    --topbar-bg: rgba(7, 16, 24, 0.88);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -99,7 +154,7 @@ const { title, description = 'Plataforma de aprendizaje sobre harnesses, skills 
     padding: 1rem 2rem;
     border-bottom: 1px solid var(--border-color);
     backdrop-filter: blur(16px);
-    background: rgba(10, 10, 15, 0.85);
+    background: var(--topbar-bg);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -130,6 +185,39 @@ const { title, description = 'Plataforma de aprendizaje sobre harnesses, skills 
 
   .nav-link:hover {
     color: var(--accent-green);
+  }
+
+  .theme-toggle {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 0.35rem 0.85rem;
+    cursor: pointer;
+  }
+
+  .theme-toggle:hover,
+  .theme-toggle[aria-pressed="true"] {
+    color: var(--accent-green);
+    border-color: var(--accent-green);
+  }
+
+  @media (max-width: 480px) {
+    .topbar {
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+    }
+
+    .nav-links {
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
   }
 
   footer {
