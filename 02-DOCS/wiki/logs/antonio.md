@@ -29,4 +29,4 @@
 
 ## Referencia a PR
 - Código: https://github.com/altacrest/ai_harness_demo/pull/15
-- Documentación: este pull request, rama `rsc/knowledge-antonio`
+- Documentación: https://github.com/altacrest/ai_harness_demo/pull/16
