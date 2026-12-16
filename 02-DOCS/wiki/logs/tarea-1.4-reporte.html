@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tarea de clase — Tema Midnight en NOVACREST</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0 auto;
+      max-width: 920px;
+      padding: 2.5rem 1.5rem 4rem;
+      font: 17px/1.55 Georgia, "Iowan Old Style", Palatino, serif;
+      color: #1c1c1c;
+      background: #f7f5f0;
+    }
+    header {
+      border: 1px solid #d8d1c4;
+      background: #fff;
+      padding: 1.25rem 1.4rem 1.1rem;
+    }
+    .course {
+      font-family: system-ui, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #6a645b;
+      margin: 0 0 0.45rem;
+    }
+    h1 { font-size: 1.85rem; line-height: 1.15; margin: 0 0 0.8rem; }
+    dl {
+      display: grid;
+      grid-template-columns: 9rem 1fr;
+      gap: 0.2rem 0.8rem;
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      font-size: 0.95rem;
+    }
+    dt { color: #6a645b; }
+    dd { margin: 0; }
+    h2 {
+      font-family: system-ui, sans-serif;
+      font-size: 1.05rem;
+      margin: 2rem 0 0.45rem;
+    }
+    p, li { margin: 0.35rem 0; }
+    ol, ul { padding-left: 1.25rem; }
+    code { font-family: ui-monospace, monospace; font-size: 0.88em; }
+    figure { margin: 1.1rem 0 1.5rem; }
+    figcaption {
+      font-family: system-ui, sans-serif;
+      font-size: 0.88rem;
+      color: #4e4942;
+      margin-bottom: 0.35rem;
+    }
+    img { width: 100%; height: auto; border: 1px solid #d8d1c4; background: #0a0a0f; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="course">Clase de IA · AI Harness Demo · Tarea de clase</p>
+    <h1>Tema Midnight: un segundo tema oscuro para el dashboard NOVACREST</h1>
+    <dl>
+      <dt>Estudiante</dt><dd>Antonio Edgar Encinas Maida</dd>
+      <dt>GitHub</dt><dd>ema2014519</dd>
+      <dt>Tarea</dt><dd>1.4 — Tema alternativo (toggle)</dd>
+      <dt>Nivel</dt><dd>Fácil</dd>
+      <dt>Fecha</dt><dd>16 de diciembre de 2026</dd>
+      <dt>Entrega</dt><dd>Fork personal, aparte de Shipedge. <a href="https://github.com/altacrest/ai_harness_demo/pull/15">Código, pull request 15</a>. <a href="https://github.com/altacrest/ai_harness_demo/pull/16">Documentación, pull request 16</a>.</dd>
+    </dl>
+  </header>
+
+  <h2>1. Objetivo</h2>
+  <p>Agregar en la barra del dashboard un control para cambiar de tema, con una segunda paleta oscura que no sea un tema claro, y guardar la preferencia en el navegador.</p>
+
+  <h2>2. Enunciado</h2>
+  <p>La tarea 1.4 del material de la clase pide cuatro cosas:</p>
+  <ol>
+    <li>Un theme toggle en el navbar.</li>
+    <li>Un segundo tema oscuro. El enunciado cita como ejemplo un modo midnight blue. El <code>DESIGN.md</code> del proyecto dice que no hay tema claro.</li>
+    <li>Persistir la preferencia en <code>localStorage</code>.</li>
+    <li>Actualizar las variables CSS de <code>:root</code>.</li>
+  </ol>
+  <p>El archivo indicado es <code>src/layouts/BaseLayout.astro</code>.</p>
+
+  <h2>3. Desarrollo</h2>
+  <p>El tema nuevo se llama Midnight. El Night Deck original, <code>#0a0a0f</code>, pasa a un azul noche, <code>#071018</code>. Las fichas pasan de <code>#16161f</code> a <code>#102033</code>. Signal Lime y los colores de CORE, OMNIO, XENVIO, ION, EDGE y AI no se tocan, para que la voz del sistema siga igual.</p>
+  <p>El botón está en la barra. En Night dice Midnight. En Midnight dice Night. La clave guardada es <code>novacrest-theme</code>, con valor <code>night</code> o <code>midnight</code>. Un script en el <code>&lt;head&gt;</code> lee esa clave antes de pintar, así la página no parpadea en el tema anterior.</p>
+  <p>La barra usaba el color de noche fijo. Pasó a la variable <code>--topbar-bg</code> para que también cambie. En pantallas de menos de 480px la barra se parte en dos líneas y el botón no se corta.</p>
+
+  <h2>4. Evidencia</h2>
+  <p>Capturas del 16 de diciembre de 2026 en <code>http://127.0.0.1:4321</code>.</p>
+
+  <figure>
+    <figcaption>Figura 1. Dashboard en Night. El botón ofrece pasar a Midnight. Fondo <code>#0a0a0f</code>.</figcaption>
+    <img src="images/01-night-dashboard.png" alt="Dashboard en el tema Night" />
+  </figure>
+  <figure>
+    <figcaption>Figura 2. El mismo dashboard en Midnight. El botón vuelve a Night. Fondo <code>#071018</code>.</figcaption>
+    <img src="images/02-midnight-dashboard.png" alt="Dashboard en el tema Midnight" />
+  </figure>
+  <figure>
+    <figcaption>Figura 3. Acerca abre ya en Midnight. La preferencia se mantiene al cambiar de página.</figcaption>
+    <img src="images/03-midnight-about.png" alt="Página Acerca en Midnight" />
+  </figure>
+  <figure>
+    <figcaption>Figura 4. A 390px de ancho el botón Night sigue visible en la barra.</figcaption>
+    <img src="images/04-midnight-mobile.png" alt="Dashboard Midnight en móvil" />
+  </figure>
+
+  <h2>5. Comprobación</h2>
+  <ol>
+    <li>Levantar el demo con <code>npm run dev</code> y abrir <code>http://127.0.0.1:4321/</code>.</li>
+    <li>Pulsar Midnight. El fondo y las fichas pasan al azul noche y el botón dice Night.</li>
+    <li>Recargar. Midnight sigue activo.</li>
+    <li>Entrar a Acerca. El tema no se pierde.</li>
+    <li>Pulsar Night. Vuelve el fondo neutro.</li>
+  </ol>
+
+  <h2>6. Conclusión</h2>
+  <p>La tarea queda resuelta en un solo archivo de layout. El dashboard ya pintaba casi todo con variables CSS. El único fondo que no seguía el tema era la barra, y por eso se pasó a una variable. Midnight cumple el enunciado: es otro tema oscuro, no un tema claro, y la elección queda en el navegador.</p>
+
+  <h2>7. Entrega</h2>
+  <p>El trabajo está en el fork <a href="https://github.com/ema2014519/ai_harness_demo">ema2014519/ai_harness_demo</a>. No toca el repositorio de Shipedge.</p>
+  <ol>
+    <li>Código, hacia <code>main</code>: <a href="https://github.com/altacrest/ai_harness_demo/pull/15">pull request 15</a>, rama <code>harness-demo-antonio</code>.</li>
+    <li>Documentación, hacia <code>rsc/knowledge</code>: <a href="https://github.com/altacrest/ai_harness_demo/pull/16">pull request 16</a>, rama <code>rsc/knowledge-antonio</code>.</li>
+  </ol>
+</body>
+</html>
