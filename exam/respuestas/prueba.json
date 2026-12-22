@@ -85,6 +85,13 @@
       "opcion": 0,
       "porque": "Si creo que la regla está mal, la cambio por el proceso (propuesta en PR al equipo); no la desactivo en mi equipo ni me la salto.",
       "hora": "2026-12-22T21:43:26.257Z"
+    },
+    {
+      "id": "C4",
+      "variante": 1,
+      "opcion": 1,
+      "porque": "Procedimiento que se usa una vez al mes no debe pagar costo de contexto en cada sesión: como skill se carga solo cuando hace falta.",
+      "hora": "2026-12-22T21:43:32.668Z"
     }
   ]
 }
