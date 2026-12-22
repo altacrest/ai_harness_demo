@@ -64,5 +64,13 @@
     }
   ],
   "prompt": "En el dashboard, cada tarjeta de módulo debe mostrar su estado: \"Activo\" o \"En pruebas\". ION y EDGE están en pruebas; el resto, activos. Antes de editar, lee PRODUCT.md y DESIGN.md y localiza dónde se renderizan las tarjetas; propone en una línea cómo lo harías y espera mi OK. Guarda el estado en un solo sitio (dato por módulo, no lógica repetida en cada tarjeta), añade el estado a las tarjetas respetando la guía de diseño y el contraste/ accesibilidad. No toques 02-DOCS/wiki/ ni exam/. Verifica con build (npm run build) y revisa el diff antes de darlo por terminado; luego haz commit con mensaje convencional. No hagas push ni abras el PR: avísame y lo cierro yo.",
-  "respuestas": []
+  "respuestas": [
+    {
+      "id": "F1",
+      "variante": 1,
+      "opcion": 1,
+      "porque": "Función de varios días = trabajo sustancial: sin spec y plan aprobados el alcance crece y el agente divaga; la rama se corta después sobre esa base.",
+      "hora": "2026-12-22T21:43:05.166Z"
+    }
+  ]
 }
