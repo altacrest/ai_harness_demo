@@ -7,10 +7,17 @@ interface Props {
   logo?: string;
   accentColor: string;
   tags: string[];
-  status: 'active' | 'coming-soon' | 'beta';
+  status: 'active' | 'testing' | 'coming-soon' | 'beta';
 }
 
 const { name, slug, description, icon, logo, accentColor, tags, status } = Astro.props;
+
+const statusLabels = {
+  active: 'Activo',
+  testing: 'En pruebas',
+  'coming-soon': 'Próximamente',
+  beta: 'Beta',
+} as const;
 ---
 
 <a href={`/${slug}`} class="product-card" style={`--card-accent: ${accentColor};`}>
@@ -21,11 +28,9 @@ const { name, slug, description, icon, logo, accentColor, tags, status } = Astro
     ) : (
       <div class="card-icon" set:html={icon} />
     )}
-    {status !== 'active' && (
-      <span class={`badge badge-${status}`}>
-        {status === 'coming-soon' ? 'Próximamente' : 'Beta'}
-      </span>
-    )}
+    <span class={`badge badge-${status}`}>
+      {statusLabels[status]}
+    </span>
   </div>
   <h3 class="card-title">{name}</h3>
   <p class="card-description">{description}</p>
@@ -116,6 +121,18 @@ const { name, slug, description, icon, logo, accentColor, tags, status } = Astro
     padding: 0.2rem 0.5rem;
     border-radius: 4px;
     text-transform: uppercase;
+  }
+
+  .badge-active {
+    background: color-mix(in srgb, var(--accent-green) 15%, transparent);
+    color: var(--accent-green);
+    border: 1px solid color-mix(in srgb, var(--accent-green) 30%, transparent);
+  }
+
+  .badge-testing {
+    background: color-mix(in srgb, var(--accent-orange) 15%, transparent);
+    color: var(--accent-orange);
+    border: 1px solid color-mix(in srgb, var(--accent-orange) 30%, transparent);
   }
 
   .badge-coming-soon {
