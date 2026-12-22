@@ -78,6 +78,13 @@
       "opcion": 0,
       "porque": "Sigo en la misma tarea, así que compacto indicando qué conservar y dejo la decisión anotada en archivo para que no dependa del chat.",
       "hora": "2026-12-22T21:43:15.376Z"
+    },
+    {
+      "id": "B4",
+      "variante": 0,
+      "opcion": 0,
+      "porque": "Si creo que la regla está mal, la cambio por el proceso (propuesta en PR al equipo); no la desactivo en mi equipo ni me la salto.",
+      "hora": "2026-12-22T21:43:26.257Z"
     }
   ]
 }
