@@ -14,4 +14,4 @@ Read `02-DOCS/wiki/harness/user-profile.md` before acting. Use `orient` to keep 
 
 ## Examen
 
-Cuando la persona escriba `test-online` en una rama `test-harness-<nombre>`, lee `AGENTS.md` y sigue su sección "Examen (rama test-harness)".
+Cuando la persona escriba `test-online` en la rama `test-harness` o `test-harness-<nombre>`, lee `AGENTS.md` y sigue su sección "Examen (rama test-harness)".
