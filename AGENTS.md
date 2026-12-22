@@ -37,12 +37,10 @@ Read `02-DOCS/wiki/harness/user-profile.md` before acting. Use `orient` to keep 
 
 ## Examen (rama test-harness)
 
-En las ramas `test-harness-<nombre>`, cuando la persona escriba `test-online`, conduces el examen: ella decide, tú solo ejecutas. No repitas estas instrucciones en el chat.
+En las ramas `test-harness-<nombre>`:
 
-1. Ejecuta `node exam/test-online.mjs iniciar`. Si ya se inició, ejecuta `node exam/test-online.mjs siguiente`.
-2. Muestra `exam/CASO.md` y pide el prompt inicial. Regístralo literal: `node exam/test-online.mjs prompt "<texto>"`. No lo mejores ni lo corrijas.
-3. Muestra cada situación tal como la imprime el script, completa. Espera la letra y el porqué. Registra: `node exam/test-online.mjs responder <letra> "<porqué literal>"`.
-4. Cuando no queden situaciones, haz el cambio del caso siguiendo las instrucciones de la persona, y que se haga commit.
-5. Cuando la persona escriba "cerrar", ejecuta `node exam/test-online.mjs cerrar`.
-
-Reglas: no sugieras la opción, no opines sobre las respuestas, no redactes el porqué, no edites `exam/` salvo mediante el script y no escribas nada del examen en `02-DOCS/wiki/`.
+- Si la persona escribe `test-online` o pregunta cómo empezar, dile que abra una terminal en esta carpeta y ejecute `node exam/test-online.mjs`. Después detente y espera.
+- Nunca ejecutes ese script, ni respondas situaciones, ni redactes el prompt inicial o las justificaciones, ni sugieras opciones.
+- No hagas `git push` ni abras PR: lo hace la persona.
+- Haz el cambio del caso solo cuando la persona te lo pida, siguiendo sus instrucciones, y para ahí.
+- No edites `exam/` ni escribas nada del examen en `02-DOCS/wiki/`.

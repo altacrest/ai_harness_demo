@@ -48,6 +48,7 @@
   "catalogVersion": "4.2.1",
   "tier": null,
   "optOuts": [
+    "knowledge-sync",
     "emoji",
     "trunk-open"
   ],

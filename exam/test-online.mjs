@@ -1,13 +1,17 @@
 #!/usr/bin/env node
-// Guia del examen. Sortea por nombre de rama, registra cada decision y hace commit.
+// Asistente del examen. Se ejecuta a mano en una terminal: pregunta, espera tu respuesta y hace commit.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { createInterface } from 'node:readline';
 
 const git = (...a) => execFileSync('git', a, { encoding: 'utf8' }).trim();
 process.chdir(git('rev-parse', '--show-toplevel'));
 
 const salir = (m) => { console.error(m); process.exit(1); };
+if (!process.stdin.isTTY || !process.stdout.isTTY || process.env.CLAUDECODE || process.env.OPENCODE) {
+  salir('El examen lo ejecuta la persona en su propia terminal: node exam/test-online.mjs');
+}
 const rama = git('branch', '--show-current');
 const nombre = (rama.match(/^test-harness-([a-z0-9._-]+)$/i) || [])[1];
 if (!nombre) salir('Crea primero tu rama: git switch -c test-harness-<tu-nombre>');
@@ -33,9 +37,7 @@ function sorteo() {
   }));
 }
 
-const leer = () => existsSync(archivo)
-  ? JSON.parse(readFileSync(archivo, 'utf8'))
-  : salir('Aun no empezaste: node exam/test-online.mjs iniciar');
+const leer = () => existsSync(archivo) ? JSON.parse(readFileSync(archivo, 'utf8')) : null;
 
 function guardar(estado, mensaje) {
   mkdirSync('exam/respuestas', { recursive: true });
@@ -44,53 +46,64 @@ function guardar(estado, mensaje) {
   git('commit', '-m', mensaje, '--', archivo);
 }
 
-function mostrar(estado) {
-  const i = estado.respuestas.length;
-  if (!estado.prompt) return console.log('PASO: falta el prompt inicial. Lee exam/CASO.md.');
-  if (i >= estado.sorteo.length) return console.log('Decisiones completas. Haz el cambio de exam/CASO.md y despues ejecuta: cerrar');
-  const s = estado.sorteo[i];
-  const p = banco.find((x) => x.id === s.id);
-  console.log(`Decision ${i + 1} de ${estado.sorteo.length}\nSituacion: ${p.v[s.variante]}\n${p.q}\n`);
-  s.opciones.forEach((o, k) => console.log(`${'ABCD'[k]}) ${p.o[o]}`));
-  console.log('\nResponde con la letra y, en una linea, por que.');
+const rl = createInterface({ input: process.stdin, output: process.stdout });
+const lineas = rl[Symbol.asyncIterator]();
+rl.on('SIGINT', () => salir('\nPausado. Para continuar: node exam/test-online.mjs'));
+async function preguntar(texto) {
+  process.stdout.write(texto);
+  const { value, done } = await lineas.next();
+  if (done) salir('\nPausado. Para continuar: node exam/test-online.mjs');
+  return value.trim();
 }
 
-const [cmd, ...args] = process.argv.slice(2);
+let estado = leer();
+if (estado?.fin) salir('Este examen ya esta cerrado.');
 
-if (cmd === 'iniciar') {
-  if (existsSync(archivo)) salir('El examen ya se inicio. Usa: siguiente');
-  const estado = { nombre, inicio: new Date().toISOString(), sorteo: sorteo(), prompt: null, respuestas: [] };
-  guardar(estado, `exam(${nombre}): inicio`);
-  console.log('Examen iniciado. Lee exam/CASO.md y escribe tu prompt inicial.');
-} else if (cmd === 'prompt') {
-  const estado = leer();
-  if (estado.prompt) salir('El prompt inicial ya esta registrado y no se cambia.');
-  const texto = args.join(' ').trim();
-  if (!texto) salir('Falta el texto del prompt.');
-  estado.prompt = texto;
-  guardar(estado, `exam(${nombre}): prompt inicial`);
-  mostrar(estado);
-} else if (cmd === 'siguiente') {
-  mostrar(leer());
-} else if (cmd === 'responder') {
-  const estado = leer();
-  if (!estado.prompt) salir('Falta el prompt inicial.');
-  const s = estado.sorteo[estado.respuestas.length];
-  if (!s) salir('No quedan decisiones.');
-  const letra = (args[0] || '').toUpperCase();
-  const porque = args.slice(1).join(' ').trim();
-  if (!/^[ABCD]$/.test(letra) || !porque) salir('Uso: responder <A|B|C|D> "<por que>"');
-  estado.respuestas.push({ id: s.id, variante: s.variante, opcion: s.opciones['ABCD'.indexOf(letra)], porque, hora: new Date().toISOString() });
-  guardar(estado, `exam(${nombre}): decision ${estado.respuestas.length}`);
-  mostrar(estado);
-} else if (cmd === 'cerrar') {
-  const estado = leer();
-  if (estado.respuestas.length < estado.sorteo.length) salir('Faltan decisiones.');
-  if (estado.fin) salir('El examen ya esta cerrado.');
+if (process.argv[2] === 'cerrar') {
+  if (!estado || estado.respuestas.length < estado.sorteo.length) salir('Primero completa las decisiones: node exam/test-online.mjs');
+  if (git('status', '--porcelain', '--', 'src')) salir('Hay cambios en src/ sin commit. Haz commit y vuelve a cerrar.');
   estado.fin = new Date().toISOString();
   estado.minutos = Math.round((new Date(estado.fin) - new Date(estado.inicio)) / 60000);
   guardar(estado, `exam(${nombre}): cierre`);
-  console.log(`Cerrado en ${estado.minutos} min. Sube tu rama y abre el PR hacia test-harness.`);
-} else {
-  console.log('Comandos: iniciar | prompt "<texto>" | siguiente | responder <letra> "<por que>" | cerrar');
+  console.log(`\nExamen cerrado en ${estado.minutos} min. Ahora tu subes tu rama y abres el PR:\n  git push -u origin ${rama}\nDestino del PR: test-harness. Escribe en el PR como verificaste el cambio.`);
+  process.exit(0);
 }
+
+if (!estado) {
+  console.log(`\nEXAMEN PRACTICO DEL HARNESS - ${nombre}\n\n  1. Lees el caso y escribes tu prompt inicial.\n  2. Respondes 6 situaciones: una letra y el porque. No se puede volver atras.\n  3. Haces el cambio con tu agente y haces commit.\n  4. Cierras, subes tu rama y abres el PR.\n\nTienes 10 minutos. El reloj arranca al continuar.\n`);
+  await preguntar('Pulsa Enter para empezar...');
+  estado = { nombre, inicio: new Date().toISOString(), sorteo: sorteo(), prompt: null, respuestas: [] };
+  guardar(estado, `exam(${nombre}): inicio`);
+}
+
+if (!estado.prompt) {
+  console.log('\n' + readFileSync('exam/CASO.md', 'utf8'));
+  console.log('Escribe tu PROMPT INICIAL. Puede tener varias lineas. Termina con una linea que diga FIN.\n');
+  const partes = [];
+  for (;;) {
+    const l = await preguntar('> ');
+    if (l.toUpperCase() === 'FIN') {
+      if (partes.join('').trim()) break;
+      console.log('El prompt esta vacio.');
+    } else partes.push(l);
+  }
+  estado.prompt = partes.join('\n').trim();
+  guardar(estado, `exam(${nombre}): prompt inicial`);
+}
+
+while (estado.respuestas.length < estado.sorteo.length) {
+  const i = estado.respuestas.length;
+  const s = estado.sorteo[i];
+  const p = banco.find((x) => x.id === s.id);
+  console.log(`\n--- Situacion ${i + 1} de ${estado.sorteo.length} ---\n${p.v[s.variante]}\n${p.q}\n`);
+  s.opciones.forEach((o, k) => console.log(`  ${'ABCD'[k]}) ${p.o[o]}`));
+  let letra = '';
+  while (!/^[ABCD]$/.test(letra)) letra = (await preguntar('\nTu letra (A, B, C o D): ')).toUpperCase();
+  let porque = '';
+  while (!porque) porque = await preguntar('Por que, en una linea: ');
+  estado.respuestas.push({ id: s.id, variante: s.variante, opcion: s.opciones['ABCD'.indexOf(letra)], porque, hora: new Date().toISOString() });
+  guardar(estado, `exam(${nombre}): decision ${i + 1}`);
+}
+
+console.log('\nDecisiones completas. Ahora:\n  1. Abre tu agente y haz el cambio del caso (exam/CASO.md). Haz commit.\n  2. Cierra con: node exam/test-online.mjs cerrar');
+rl.close();
