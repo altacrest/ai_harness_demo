@@ -71,6 +71,13 @@
       "opcion": 1,
       "porque": "Función de varios días = trabajo sustancial: sin spec y plan aprobados el alcance crece y el agente divaga; la rama se corta después sobre esa base.",
       "hora": "2026-12-22T21:43:05.166Z"
+    },
+    {
+      "id": "C1",
+      "variante": 0,
+      "opcion": 0,
+      "porque": "Sigo en la misma tarea, así que compacto indicando qué conservar y dejo la decisión anotada en archivo para que no dependa del chat.",
+      "hora": "2026-12-22T21:43:15.376Z"
     }
   ]
 }
