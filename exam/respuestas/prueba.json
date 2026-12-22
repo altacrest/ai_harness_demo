@@ -99,6 +99,13 @@
       "opcion": 2,
       "porque": "Control de acceso = cambio de alto riesgo e irreversible en producción: revisión independiente con contexto limpio más verificación, no el resumen del propio agente.",
       "hora": "2026-12-22T21:43:42.363Z"
+    },
+    {
+      "id": "F3",
+      "variante": 1,
+      "opcion": 1,
+      "porque": "Una convención de nombres no lleva secretos; lo que necesita es quedar enlazada desde el índice y el registro para que sea localizable por el equipo.",
+      "hora": "2026-12-22T21:43:58.785Z"
     }
   ]
 }
