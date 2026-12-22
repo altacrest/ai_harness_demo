@@ -7,6 +7,7 @@ const VETADO = [
   [/exam\/|\bexam\b|respuestas\/|\.opencode|02-DOCS/i, 'Los archivos del examen estan protegidos.'],
 ];
 const ESCRITURA = /edit|write|patch/i;
+const LECTURA = [[/exam\/(banco|respuestas)/i, 'Las situaciones se muestran en la parte 2.']];
 const plano = (s) => s.replace(/[*_`#>]/g, '').replace(/\s+/g, ' ').trim();
 
 export default {
@@ -69,7 +70,7 @@ export default {
       if (motor.situacion().fase === 'cambio') {
         event.system.push({
           type: 'text',
-          text: 'Examen en curso, fase de cambio. Haz solo lo que la persona pide en su ultimo mensaje y detente. No cierres el examen, no hagas push, no abras PR y no toques exam/, .opencode/ ni 02-DOCS/. Si falta una decision, preguntala en vez de tomarla.',
+          text: 'Examen en curso, fase de cambio. Haz solo lo que la persona pide en su ultimo mensaje y detente. No pases a la parte 2 (la persona escribe `listo`), no hagas push, no abras PR y no toques exam/, .opencode/ ni 02-DOCS/. Si falta una decision, preguntala en vez de tomarla.',
         });
       }
     });
@@ -80,7 +81,7 @@ export default {
       const { fase } = motor.situacion();
       if (!['cambio', 'cerrado'].includes(fase)) return;
       const entrada = JSON.stringify(event.input ?? {}).replaceAll(ctx.location.directory, '.');
-      const reglas = /shell|bash|execute/i.test(event.tool) ? VETADO : ESCRITURA.test(event.tool) ? VETADO.slice(2) : [];
+      const reglas = /shell|bash|execute/i.test(event.tool) ? VETADO : ESCRITURA.test(event.tool) ? VETADO.slice(2) : LECTURA;
       for (const [patron, motivo] of reglas) if (patron.test(entrada)) throw new Error(motivo);
     });
   },

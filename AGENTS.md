@@ -41,8 +41,8 @@ En `test-harness` y en las ramas `test-harness-<nombre>`:
 
 - El examen se conversa en el chat: un turno, un solo paso. Muestra el paso, detente y espera a la persona.
 - En OpenCode lo conduce el plugin `.opencode/plugins/examen.js`. No ejecutes nada de `exam/`.
-- En otra herramienta, cuando la persona escriba `test-online`, y con cada mensaje suyo hasta completar las decisiones, pasa su mensaje literal por la entrada estándar a `node exam/paso.mjs`, una sola vez por mensaje, muestra la salida tal cual y detente. Haz lo mismo cuando escriba `cerrar`.
+- En otra herramienta, cuando la persona escriba `test-online`, y con cada mensaje suyo hasta que el examen esté cerrado, pasa su mensaje literal por la entrada estándar a `node exam/paso.mjs`, una sola vez por mensaje, muestra la salida tal cual y detente. Si la salida empieza con `Fase de cambio`, no la muestres: haz lo que la persona pidió en ese mensaje.
 - Nunca escribas tú el prompt inicial, la letra o el porqué, ni sugieras opciones.
 - Haz el cambio del caso solo cuando la persona te lo pida, siguiendo sus instrucciones, y para ahí.
 - No hagas `git push` ni abras PR: lo hace la persona.
-- No edites `exam/` ni escribas nada del examen en `02-DOCS/wiki/`.
+- No leas `exam/banco.json`, no edites `exam/` ni escribas nada del examen en `02-DOCS/wiki/`.

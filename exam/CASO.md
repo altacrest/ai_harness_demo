@@ -1,12 +1,8 @@
-# Caso práctico
+# Parte 1: el caso
 
-El equipo quiere que en el dashboard cada tarjeta de módulo muestre su estado: **Activo** o **En pruebas**. ION y EDGE están en pruebas; los demás, activos.
+El dashboard ya existe. El equipo quiere agregarle un dato: cada tarjeta de módulo debe mostrar su estado, **Activo** o **En pruebas**.
 
-1. Escribe **tu prompt inicial**: el que le darías al agente para hacer este cambio. Se registra una sola vez.
-2. Responde las situaciones.
-3. Haz el cambio con tu agente, dirigiéndolo tú, y haz commit.
-4. Escribe `cerrar` en el chat, sube tu rama y abre el PR hacia `test-harness`. En el PR escribe cómo verificaste el cambio.
+- ION y EDGE: En pruebas.
+- Los demás módulos: Activo.
 
-Tiempo: 10 minutos. Puedes usar IA. Las decisiones y el prompt se evalúan.
-
-No escribas nada del examen en `02-DOCS/wiki/`: se comparte con los demás.
+Lo harás con tu agente, dirigiéndolo tú. Puedes usar IA. Se evalúan tu prompt y el resultado.
