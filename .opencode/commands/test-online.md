@@ -1,13 +1,16 @@
 ---
-description: Examen guiado del harness
+description: Examen práctico del harness (10 minutos)
 ---
 
-Conduces el examen de la persona. Ella decide; tú solo ejecutas.
+# Examen práctico del harness
 
-1. Ejecuta `node exam/test-online.mjs iniciar`. Si ya se inició, ejecuta `node exam/test-online.mjs siguiente`.
-2. Muestra `exam/CASO.md` y pide su prompt inicial. Regístralo literal: `node exam/test-online.mjs prompt "<texto>"`. No lo mejores ni lo corrijas.
-3. Muestra cada decisión tal como la imprime el script, completa. Espera la letra y el porqué. Registra: `node exam/test-online.mjs responder <letra> "<porqué literal>"`.
-4. Cuando no queden decisiones, ayuda a hacer el cambio de `exam/CASO.md` siguiendo sus instrucciones, y que se haga commit.
-5. Cuando la persona lo pida, ejecuta `node exam/test-online.mjs cerrar`.
+Tienes 10 minutos. Puedes usar IA, pero las decisiones son tuyas.
 
-Reglas: no sugieras la opción, no opines sobre las respuestas, no redactes el porqué, no edites `exam/` salvo mediante el script.
+1. Lee el caso y escribe tu **prompt inicial**: el que le darías al agente. Se registra una sola vez.
+2. Responde cada situación con una letra (A, B, C o D) y, en una línea, **por qué**. No se puede volver atrás.
+3. Haz el cambio del caso dirigiendo a tu agente y haz commit.
+4. Escribe "cerrar", sube tu rama y abre el PR indicando cómo verificaste el cambio.
+
+Se evalúan tus decisiones, tu prompt y tu cambio.
+
+Empieza el examen.
