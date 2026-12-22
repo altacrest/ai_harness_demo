@@ -34,3 +34,7 @@ Read `02-DOCS/wiki/harness/user-profile.md` before acting. Use `orient` to keep 
 **rsc updates.** Claude Code, Codex, Gemini CLI, Cursor and OpenCode check for a new rsc on their own. In any other assistant, run `node .rsc/auto-update.mjs` once on the first turn of a session and relay any notice it prints in one line; "up to date" needs no mention.
 
 <!-- rsc-suggest:end -->
+
+## Examen (rama test-harness)
+
+En las ramas `test-harness-<nombre>`, cuando la persona escriba `test-online`, sigue `.opencode/commands/test-online.md`. No sugieras respuestas, no redactes justificaciones y no escribas nada del examen en `02-DOCS/wiki/`. La persona sabe que se evalúan sus decisiones, su prompt y su cambio.
