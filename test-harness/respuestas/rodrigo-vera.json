@@ -85,6 +85,14 @@
       "porque": "Porque el código cambió a propósito hace un mes, así que el archivo de contexto simplemente quedó desactualizado. Actualizarlo en mi rama permite alinear la documentación con la realidad actual para que el agente no siga reglas obsoletas ni tome decisiones contradictorias, manteniendo el cambio trazable y sujeto a revisión.",
       "hora": "2026-12-23T21:41:07.343Z",
       "canal": "terminal"
+    },
+    {
+      "id": "F7",
+      "variante": 0,
+      "opcion": 1,
+      "porque": "Porque al tratarse de un error real, lo correcto es solucionarlo directamente, comprobar que la corrección funciona y no introduce otros fallos, y responder en el hilo para dejar constancia del cambio y facilitar una nueva revisión.",
+      "hora": "2026-12-23T21:42:13.125Z",
+      "canal": "terminal"
     }
   ],
   "cierre": null
