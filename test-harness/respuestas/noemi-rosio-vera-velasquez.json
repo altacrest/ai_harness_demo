@@ -109,6 +109,14 @@
       "porque": "Porque el error dice qué falló, y el PR no está listo hasta que las comprobaciones pasen. Lo corrijo en la misma rama para que el arreglo quede junto al cambio y se vuelva a comprobar, sin integrar código roto ni repetir a ciegas.",
       "hora": "2026-12-23T21:30:53.088Z",
       "canal": "terminal"
+    },
+    {
+      "id": "C9",
+      "variante": 1,
+      "opcion": 1,
+      "porque": "Porque la librería no está en el proyecto, y agregar una dependencia es una decisión mía, no del agente. Pregunto por qué hace falta y si se puede resolver con lo que ya hay; si la apruebo, después compruebo en su documentación que la función exista.",
+      "hora": "2026-12-23T21:31:16.836Z",
+      "canal": "terminal"
     }
   ],
   "cierre": null
