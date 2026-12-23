@@ -109,6 +109,14 @@
       "porque": "El archivo de contexto ca actualizandose mediante agregamos o modificamos todo el contenido.",
       "hora": "2026-12-23T21:52:05.070Z",
       "canal": "terminal"
+    },
+    {
+      "id": "B10",
+      "variante": 0,
+      "opcion": 1,
+      "porque": "No podemos poner en riesgo la informacion de un cliente, es po eso que debemos usar los datos minimos replicacbles sin violar su privacidad",
+      "hora": "2026-12-23T21:53:13.792Z",
+      "canal": "terminal"
     }
   ],
   "cierre": null
