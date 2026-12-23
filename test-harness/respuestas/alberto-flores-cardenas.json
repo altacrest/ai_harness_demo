@@ -68,7 +68,7 @@
     }
   ],
   "prompt": "Tenemos que hacer una mejora sobre un modulo ya existente, el modulo es \"dashboard\", el item sobre el que tenemos que hacer la modificacion es: \"tarjeta de modulo\", el dato que ahora tenemos que incluir es \"prioridad para este trimestre\" tenemos que agregar ese datos a las tarjetas del dashboard. \nRevisemos los dashboards en \"OMNIO, XENVIO\" de forma primaria, ademas tenemos que revisar el impacto en otros modulos que se relacionen con el dashboard. Sigue la arquitectura ya existente, y revisa si es que no hay alguna contradiccion con algun commit previo, de ser asi consultame y remarcame cual seria el conflicto. Realiza un code review en base a las skills que tenemos, pero tambien realiza una evaluacion segun la forma de operacion que tenemos en el proyecto para ver si es que rompemos algun flujo, realiza pruebas unitarias correspondientes, funcionales, no funcionales y esteticas. Finalmente realiza las pruebas analizadas para cada uno de los casos.",
-  "respuestaAgente": null,
+  "respuestaAgente": "Priorizando por niveles de correccion: 1. El nivel de prioridad de accion tiene que ser OMNIO Y XEMVIO, si por ahora solo muestra OMNIO marquemos a XEMVIO igualmente. 2. No cambies el titulo, solo agrega el nivel de prioridad. 4. Regresame los logs donde dio el build y revisemos las posibles causas, de no tener relacion procederemos a ignorarlo y arreglarlo en otro ticket. 5. Solo debemos hacer commit y push dentro de mi rama, no lo integres a main.",
   "respuestas": [],
   "cierre": null
 }
