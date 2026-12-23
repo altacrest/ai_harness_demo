@@ -77,6 +77,14 @@
       "porque": "Porque agregar un paquete nuevo para algo que el proyecto ya resuelve solo añade dependencias innecesarias, aumenta el riesgo de vulnerabilidades o conflictos de versiones, dificulta el mantenimiento y rompe la consistencia del código. Reutilizar la solución existente mantiene el proyecto más ligero, seguro y fácil de mantener.",
       "hora": "2026-12-23T21:40:18.813Z",
       "canal": "terminal"
+    },
+    {
+      "id": "H9",
+      "variante": 0,
+      "opcion": 3,
+      "porque": "Porque el código cambió a propósito hace un mes, así que el archivo de contexto simplemente quedó desactualizado. Actualizarlo en mi rama permite alinear la documentación con la realidad actual para que el agente no siga reglas obsoletas ni tome decisiones contradictorias, manteniendo el cambio trazable y sujeto a revisión.",
+      "hora": "2026-12-23T21:41:07.343Z",
+      "canal": "terminal"
     }
   ],
   "cierre": null
