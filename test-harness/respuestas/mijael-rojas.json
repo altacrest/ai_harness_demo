@@ -39,6 +39,12 @@
       "respuesta": "al ser una tarea sensilla y visual, al levantarlo y visualizar que se podia visualizar los horarios de soporte en las cards es suficiente, si hay mas cosas por agregar o una feature mas grande se requiere cambios y revision mas rigurosa",
       "hora": "2026-12-23T21:59:54.400Z",
       "canal": "claude"
+    },
+    {
+      "pregunta": "¿Cómo comprobaste el resultado?",
+      "respuesta": "se pudo comprobar desde el navegador que la ia te lo abre de forma directa tambien se puede comprobar por codigo que es lo que realizo, tambien se tiene y puede hacer pruebas automatizadas con la ia",
+      "hora": "2026-12-23T22:01:13.107Z",
+      "canal": "claude"
     }
   ],
   "cierre": null
