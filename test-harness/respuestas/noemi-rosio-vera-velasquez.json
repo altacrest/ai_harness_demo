@@ -67,7 +67,7 @@
       ]
     }
   ],
-  "prompt": null,
+  "prompt": "En el dashboard existente, agrega en cada tarjeta de módulo \"Equipo responsable: <nombre>\": CORE y EDGE son de Operaciones; OMNIO y XENVIO, de Comercio; ION y AI, de Plataforma. Antes de cambiar nada, revisa cómo se definen los módulos y sus tarjetas, y guarda el equipo junto a los demás datos de cada módulo, respetando el estilo actual. No cambies nada más ni inventes datos: si un módulo no está en esta lista, muestra \"Sin asignar\" y avísame; si uno de la lista no existe, no lo crees y avísame. Al terminar, abre el dashboard y comprueba que cada tarjeta muestre el equipo correcto, también en pantalla pequeña, que lo demás funcione igual y que no haya errores nuevos en la consola. Dime qué archivos cambiaste y qué verificaste.",
   "respuestaAgente": null,
   "respuestas": [],
   "cierre": null
