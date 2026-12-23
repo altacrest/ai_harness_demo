@@ -1,5 +1,5 @@
 // Conduce el examen en el chat. Solo registra texto escrito por la persona; el agente no puede registrar ni avanzar.
-import { AVISO_AGENTE, crearMotor } from '../../exam/motor.mjs';
+import { AVISO_AGENTE, crearMotor } from '../../test-harness/motor.mjs';
 
 export default {
   id: 'examen-harness',

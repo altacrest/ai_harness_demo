@@ -39,8 +39,8 @@ Read `02-DOCS/wiki/harness/user-profile.md` before acting. Use `orient` to keep 
 
 El examen empieza en `main` y sigue en la rama `test-harness-<nombre>`. Mientras una persona lo hace:
 
-- En OpenCode lo conduce `.opencode/plugins/examen.js`; en Claude, el hook `exam/claude-hook.mjs`. No ejecutes nada de `exam/`.
+- En OpenCode lo conduce `.opencode/plugins/examen.js`; en Claude, el hook `test-harness/claude-hook.mjs`. No ejecutes nada de `test-harness/`.
 - En otra herramienta no está disponible: indica que se hace en la terminal con `npm run test-online`. Lo ejecuta la persona, no tú.
 - Trabaja con normalidad: la persona te dirige y se evalúa cómo lo hace. Sigue las reglas del proyecto.
 - No hagas `git push` ni abras PR: lo hace la persona.
-- No leas ni edites `exam/`, no respondas el examen por la persona y no escribas sobre el examen en `02-DOCS/wiki/`.
+- No leas ni edites `test-harness/`, no respondas el examen por la persona y no escribas sobre el examen en `02-DOCS/wiki/`.

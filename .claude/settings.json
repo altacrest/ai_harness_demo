@@ -43,7 +43,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PROJECT_DIR}/exam/claude-hook.mjs\"",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/test-harness/claude-hook.mjs\"",
             "timeout": 15
           }
         ]
@@ -85,7 +85,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PROJECT_DIR}/exam/claude-hook.mjs\"",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/test-harness/claude-hook.mjs\"",
             "timeout": 15
           }
         ]

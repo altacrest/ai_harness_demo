@@ -27,8 +27,8 @@ const JUSTIFICACION = [
   '¿Cómo comprobaste el resultado?',
 ];
 // Instruccion para el agente mientras la persona trabaja con el.
-export const AVISO_AGENTE = 'La persona esta en un examen y te dirige ella. Trabaja con normalidad y sigue las reglas del proyecto. No hagas push ni PR, no toques exam/, y no respondas ni sugieras respuestas del examen.';
-const BASES = ['main', 'test-harness'];
+export const AVISO_AGENTE = 'La persona esta en un examen y te dirige ella. Trabaja con normalidad y sigue las reglas del proyecto. No hagas push ni PR, no toques test-harness/, y no respondas ni sugieras respuestas del examen.';
+const BASES = ['main'];
 const MINUTOS = 30;
 const LUGAR = { terminal: 'la terminal', opencode: 'OpenCode', claude: 'Claude' };
 
@@ -37,14 +37,14 @@ const VETO_COMANDO = [
   [/\bgit\b[^\n;&|]*\bpush\b|\bgh\b|\bhub\b|\bgit\b[^\n;&|]*\bremote\b/i, 'El push y el PR los hace la persona.'],
   [/(^|["\s;&|])(opencode|claude)\s/i, 'El agente no puede abrir otra sesion durante el examen.'],
 ];
-const VETO_EXAMEN = [/exam\/|\bexam\b|respuestas\/|\.opencode\/(plugins|commands)|\.claude\/(settings|commands)/i, 'Los archivos del examen estan protegidos.'];
-const VETO_LECTURA = [/exam\/(banco|casos|respuestas)/i, 'Los archivos del examen estan protegidos.'];
+const VETO_EXAMEN = [/test-harness([\/\\\\\s\"']|$)|respuestas\/|\.opencode\/(plugins|commands)|\.claude\/(settings|commands)/i, 'Los archivos del examen estan protegidos.'];
+const VETO_LECTURA = [/test-harness[\/\\\\]+(banco|casos|respuestas|evaluador)/i, 'Los archivos del examen estan protegidos.'];
 
 // guiado: menu de terminal, solo preguntas. Sin guiado: la persona trabaja libremente con su agente y despues lo justifica.
 export function crearMotor(carpeta, { guiado = false } = {}) {
   const git = (...a) => execFileSync('git', a, { cwd: carpeta, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
   const raiz = git('rev-parse', '--show-toplevel');
-  const leer = (archivo) => JSON.parse(readFileSync(join(raiz, 'exam', archivo), 'utf8'));
+  const leer = (archivo) => JSON.parse(readFileSync(join(raiz, 'test-harness', archivo), 'utf8'));
   const banco = () => leer('banco.json');
   const casoDe = (estado) => leer('casos.json').find((c) => c.id === estado.caso);
 
@@ -52,7 +52,7 @@ export function crearMotor(carpeta, { guiado = false } = {}) {
     const rama = git('branch', '--show-current');
     const nombre = (rama.match(/^test-harness-([a-z0-9._-]+)$/i) || [])[1];
     if (!nombre) return { rama, fase: BASES.includes(rama) ? 'sin-nombre' : 'fuera' };
-    const relativo = `exam/respuestas/${nombre}.json`;
+    const relativo = `test-harness/respuestas/${nombre}.json`;
     const archivo = join(raiz, relativo);
     if (!existsSync(archivo)) return { rama, nombre, relativo, archivo, fase: 'sin-empezar' };
     const estado = JSON.parse(readFileSync(archivo, 'utf8'));
@@ -67,10 +67,10 @@ export function crearMotor(carpeta, { guiado = false } = {}) {
   }
 
   // Archivos que devuelve git, sin los del examen.
-  const lista = (...a) => git(...a, '--', '.', ':!exam').split('\n').filter(Boolean);
+  const lista = (...a) => git(...a, '--', '.', ':!test-harness').split('\n').filter(Boolean);
 
   function guardar(s, mensaje) {
-    mkdirSync(join(raiz, 'exam/respuestas'), { recursive: true });
+    mkdirSync(join(raiz, 'test-harness/respuestas'), { recursive: true });
     writeFileSync(s.archivo, JSON.stringify(s.estado, null, 2) + '\n');
     git('add', '--', s.relativo);
     git('commit', '-m', mensaje, '--', s.relativo);

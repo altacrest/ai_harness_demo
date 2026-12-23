@@ -10,7 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test-online": "node exam/menu.mjs"
+    "test-online": "node test-harness/menu.mjs"
   },
   "dependencies": {
     "@astrojs/vercel": "^11.0.22",
