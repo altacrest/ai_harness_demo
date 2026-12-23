@@ -67,7 +67,7 @@
       ]
     }
   ],
-  "prompt": null,
+  "prompt": "En el dashboard existente, agrega el campo de nivel de acceso a cada tarjeta de módulo: para los módulos EDGE y AI debe mostrar \"Interno\" y para todos los demás módulos debe mostrar \"Público\". Antes de editar, revisa cómo están definidos los datos y el componente de las tarjetas para seguir la estructura y el diseño actuales. Agrega el dato en la fuente de datos existente (sin hardcodearlo en la vista si ya hay un arreglo o modelo), respeta los estilos del proyecto sin modificar nada más del dashboard y, al terminar, indícame qué archivos cambiaste y confirma que EDGE y AI muestran \"Interno\" y el resto \"Público\".",
   "respuestaAgente": null,
   "respuestas": [],
   "cierre": null
