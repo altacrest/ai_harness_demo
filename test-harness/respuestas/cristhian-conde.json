@@ -12,7 +12,16 @@
       "canal": "claude"
     }
   ],
-  "cambio": null,
+  "cambio": {
+    "hora": "2026-12-23T21:37:19.784Z",
+    "hecho": true,
+    "commit": "5fea50dd76c0bdf90892ab64e98fe4f07c97285e",
+    "archivos": [
+      "src/components/ProductCard.astro",
+      "src/pages/index.astro"
+    ],
+    "sinCommit": []
+  },
   "justificacion": [],
   "cierre": null
 }
