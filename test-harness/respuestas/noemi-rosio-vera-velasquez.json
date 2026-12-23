@@ -93,6 +93,14 @@
       "porque": "Porque el requisito cambió, así que la prueba está desactualizada y no el código. Acepto actualizarla, pero reviso que compruebe el nuevo requisito y no que solo esté ajustada para pasar.",
       "hora": "2026-12-23T21:30:09.447Z",
       "canal": "terminal"
+    },
+    {
+      "id": "C7",
+      "variante": 0,
+      "opcion": 2,
+      "porque": "Porque un plan largo es más fácil de controlar si queda escrito y se avanza por partes. Reviso el plan antes de empezar y compruebo cada parte, así detecto los errores pronto y no al final, y puedo retomar el trabajo si se pierde el contexto.",
+      "hora": "2026-12-23T21:30:29.053Z",
+      "canal": "terminal"
     }
   ],
   "cierre": null
