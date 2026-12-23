@@ -77,6 +77,14 @@
       "porque": "Necesitamos evaluar paso por paso y dividirlo en partes para asegurarnos que cada tarea se realiza con exito sin necesidad que interfieran con las demas, esto nos permitira tener control de las diferentes etapas y tener listo lo que realmente esta funcionando bien para asi fixear lo que no esta funcionando tan bien.",
       "hora": "2026-12-23T21:44:20.468Z",
       "canal": "terminal"
+    },
+    {
+      "id": "F6",
+      "variante": 0,
+      "opcion": 2,
+      "porque": "podrian existir personas que esten trabajando sobre los mismos componentes los cuales podrian ser funcionalidades paralelas o incluso compartir el problema que nosotros intentamos solucionar asi que es necesario ver si el conflicto esta de parte de algun miembro del equipo",
+      "hora": "2026-12-23T21:46:14.101Z",
+      "canal": "terminal"
     }
   ],
   "cierre": null
