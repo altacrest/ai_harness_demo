@@ -57,5 +57,7 @@
       "canal": "claude"
     }
   ],
-  "cierre": null
+  "cierre": "Antes de darlo por cerrado, revisaría una última vez todos los cambios juntos para confirmar que solo está lo que se pidió: el equipo responsable en cada tarjeta y nada más. Después haría un commit con un mensaje claro, por ejemplo \"Mostrar equipo responsable en las tarjetas de módulo\", y abriría un pull request.",
+  "fin": "2026-12-23T21:54:25.065Z",
+  "minutos": 23
 }
