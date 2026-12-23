@@ -5,7 +5,13 @@
   "caso": "K4",
   "inicio": "2026-12-23T21:32:01.788Z",
   "base": "f4476acf44a59028194baaa59945c3b5b932f80a",
-  "mensajes": [],
+  "mensajes": [
+    {
+      "texto": "agregar la fecha de ultima modificacion en cada tarjeta segun proyecto, core omnio y xnevio agrgar la fecha 15/12/26 y para ion,edge y ai 1/12/26",
+      "hora": "2026-12-23T21:34:24.168Z",
+      "canal": "claude"
+    }
+  ],
   "cambio": null,
   "justificacion": [],
   "cierre": null
