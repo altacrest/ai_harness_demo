@@ -10,6 +10,11 @@
       "texto": "En el dashboard existente cada tarjeta de modulo debe mostrar su nivel de acceso:\nRestricciones\n\n* antes de modificar revisa como estan definidas las tarjetas y sigue el estilo existente.\n* guarda el nivel de acceso junto a los datos de cada modulo.\n* no cambies nada que no sea necesario para este dato.\n\nCriterios de aceptacion\n\n* todas las tarjetas muestran un nivel de acceso.\n* solo EDGE y AI muestran \"Interno\"\n* el resto del dashboard funciona y se ve igual que antes\n\n\nlisto",
       "hora": "2026-12-23T21:34:37.067Z",
       "canal": "claude"
+    },
+    {
+      "texto": "No instalar",
+      "hora": "2026-12-23T21:37:13.238Z",
+      "canal": "claude"
     }
   ],
   "cambio": null,
