@@ -86,7 +86,7 @@ export function crearMotor(carpeta, { guiado = false } = {}) {
   // Texto del paso actual. No modifica nada.
   function mostrar(s = situacion()) {
     if (s.fase === 'fuera') return 'El examen empieza en la rama `main`. Cambia a esa rama y escribe `test-online`.';
-    if (s.fase === 'sin-nombre') return '**Examen práctico del harness**\n\nEscribe tu nombre y apellido. Por ejemplo: `Maria Lopez`\n\nCon tu nombre se crea tu rama. El reloj todavía no corre.';
+    if (s.fase === 'sin-nombre') return '**Examen práctico del harness**\n\nEscribe tu nombre y apellido.\n\nCon tu nombre se crea tu rama. El reloj todavía no corre.';
     if (s.fase === 'sin-empezar') return `**Examen práctico del harness: ${s.nombre}**\n\nTrabajas con tu agente como lo harías en una tarea real:\n\n1. Lees un caso y haces el cambio con tu agente. Puedes usar los mensajes, el plan y las skills que quieras.\n2. Justificas cómo trabajaste, en tres preguntas.\n3. Respondes una pregunta final.\n\nTus mensajes al agente quedan registrados y se evalúan. Lo que registras no se puede cambiar. Tienes ${MINUTOS} minutos en total. El caso aparece y el reloj arranca cuando escribas:\n\n\`empezar\``;
     if (s.fase === 'otro') return `Este examen se empezó en ${LUGAR[s.estado.canal]}. Termínalo ahí${s.estado.guiado ? ', con `npm run test-online`' : ''}.`;
     if (s.fase === 'cambio') return `${textoCaso(s.estado)}\n\n---\n\n**Haz este cambio con tu agente.** Ya puedes hablar con él normalmente. Explícale tú el caso.\n\nCuando el trabajo esté terminado y con commit, escribe:\n\n\`listo\`\n\n${reloj(s.estado)}`;
@@ -96,7 +96,7 @@ export function crearMotor(carpeta, { guiado = false } = {}) {
     return `**Examen cerrado en ${s.estado.minutos} min.**\n\nEspera el aviso del evaluador antes de subir nada: el repositorio es público y otras personas pueden seguir respondiendo. Después, en tu terminal:\n\n\`git push -u origin ${s.rama}\`\n\nY abre el PR hacia \`main\`. Indica en él que lo hiciste en **${LUGAR[s.estado.canal]}**.\n\nEn tus tareas reales, documenta también tu trabajo en el wiki: va en la rama \`rsc/knowledge\`, con su propio PR (ver \`TASKS.md\`).`;
   }
 
-  // "Maria Lopez" pasa a "maria-lopez". Devuelve null si no parece un nombre.
+  // Pasa a minusculas, sin acentos y con guiones. Devuelve null si no parece un nombre.
   function aNombre(texto) {
     const conEtiqueta = /^nombre\s*:/i.test(texto);
     const crudo = texto.replace(/^nombre\s*:/i, '').trim();

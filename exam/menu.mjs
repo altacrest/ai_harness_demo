@@ -155,8 +155,11 @@ const pasos = {
 for (;;) {
   const s = motor.situacion();
   if (['cerrado', 'fuera'].includes(s.fase)) {
+    // Espera una tecla: algunas terminales se cierran al acabar el programa y no se alcanza a leer.
+    const final = sinFormato(motor.mostrar(s)).replace('escribe test-online', 'ejecuta npm run test-online');
+    await elegir(s.nombre ? `${s.nombre}\n\n${final}` : final, ['Salir']);
     limpiar();
-    console.log(ajustar(sinFormato(motor.mostrar(s)).replace('escribe test-online', 'ejecuta npm run test-online')));
+    console.log(ajustar(final)); // queda a la vista para copiar el comando
     break;
   }
   try { await pasos[s.fase](s); } catch (e) { console.error(`\nNo pude registrar este paso: ${e.stderr || e.message}`); process.exit(1); }
