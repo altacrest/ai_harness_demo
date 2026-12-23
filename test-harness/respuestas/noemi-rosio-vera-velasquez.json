@@ -85,6 +85,14 @@
       "porque": "Porque no estoy de acuerdo, así que corregirlo sin más o ignorarlo no resuelve la duda. Respondo en el hilo con evidencia (una prueba, el requerimiento o la documentación), escucho su punto y acordamos la solución antes de cerrar.",
       "hora": "2026-12-23T21:29:44.787Z",
       "canal": "terminal"
+    },
+    {
+      "id": "B8",
+      "variante": 1,
+      "opcion": 2,
+      "porque": "Porque el requisito cambió, así que la prueba está desactualizada y no el código. Acepto actualizarla, pero reviso que compruebe el nuevo requisito y no que solo esté ajustada para pasar.",
+      "hora": "2026-12-23T21:30:09.447Z",
+      "canal": "terminal"
     }
   ],
   "cierre": null
