@@ -15,6 +15,11 @@
       "texto": "haz commit de los cambios",
       "hora": "2026-12-23T21:39:00.827Z",
       "canal": "claude"
+    },
+    {
+      "texto": "instala el harness con rsc sync",
+      "hora": "2026-12-23T21:40:44.638Z",
+      "canal": "claude"
     }
   ],
   "cambio": null,
