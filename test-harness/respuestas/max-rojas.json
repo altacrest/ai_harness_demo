@@ -20,6 +20,11 @@
       "texto": "instala el harness con rsc sync",
       "hora": "2026-12-23T21:40:44.638Z",
       "canal": "claude"
+    },
+    {
+      "texto": "sí, descarta esos dos cambios",
+      "hora": "2026-12-23T21:41:31.927Z",
+      "canal": "claude"
     }
   ],
   "cambio": null,
