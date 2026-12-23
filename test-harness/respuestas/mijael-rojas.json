@@ -10,6 +10,11 @@
       "texto": "Revisa primero el código del dashboard para ubicar dónde se definen y muestran las tarjetas de módulo.\n\nLuego, agrega el horario de soporte a cada tarjeta:\n- CORE y EDGE: \"24/7\"\n- Los demás módulos: \"Horario laboral\"\n\nMantén el estilo actual, verifica que no haya errores y haz un commit descriptivo al terminar.",
       "hora": "2026-12-23T21:46:28.413Z",
       "canal": "claude"
+    },
+    {
+      "texto": "No lo instales, dime de que trata para verificar si no es malisioso",
+      "hora": "2026-12-23T21:51:26.328Z",
+      "canal": "claude"
     }
   ],
   "cambio": null,
