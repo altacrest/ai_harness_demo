@@ -119,5 +119,7 @@
       "canal": "terminal"
     }
   ],
-  "cierre": null
+  "cierre": "terminar los cambios no es terminar el trabajo, para ello haria lo siguiente\nverifico y corro las pruebas, el lint y compruebo manualmente en el dashboard que EDGE y AI muestren interno, el resto prublico\nreviso el diff completo, que solo tenga lo pedido, sin cambios fuera del alcance, sin secretos ni datos del cliente\nhago commits claros en mi rama, sin tocar el historial de otros ni usar el push con --force\nabro el pr con que cambio, porque la evidencia de las pruebas y lo que no pude comprobar\npido revision  de code review y atiendo las observaciones, no lo fusiono yo\nactualizo el archivo de contexto o la documentacion si el cambio lo dejo desactualizado",
+  "fin": "2026-12-23T21:59:39.923Z",
+  "minutos": 30
 }
