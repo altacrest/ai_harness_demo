@@ -109,6 +109,14 @@
       "porque": "Porque los archivos extra no tienen relación con la tarea pedida. Quitarlos antes de abrir el PR mantiene los cambios enfocados y fáciles de revisar, evita introducir errores o ruido innecesario en el historial y asegura que solo se integre lo que realmente corresponde al requerimiento.",
       "hora": "2026-12-23T21:44:57.219Z",
       "canal": "terminal"
+    },
+    {
+      "id": "C6",
+      "variante": 1,
+      "opcion": 3,
+      "porque": "Porque como solo se sabe que a veces falla y aún no hay pasos claros ni causa confirmada, lo correcto es compartir lo que se observó y pedirle al agente que primero reproduzca el error. Así se identifica la causa real antes de modificar código y se evita aplicar parches a ciegas o romper algo que ya funciona.",
+      "hora": "2026-12-23T21:45:43.307Z",
+      "canal": "terminal"
     }
   ],
   "cierre": null
