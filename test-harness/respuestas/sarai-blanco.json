@@ -67,7 +67,7 @@
       ]
     }
   ],
-  "prompt": null,
+  "prompt": "Objetivo: en el dashboard que ya existe, cada tarjeta del modulo debe mostrar su nivel de acceso, Modulos: los modulos son EDGE y AI que son Interno y los demas son publicos. Por si acaso, antes de editar, revisa donde se definen los modulos y como se arma la tarjeta, dime en dos lineas que archivos vas a tocar, Como hacerlo: 1. guarda el nivel como un campo de cada modulo, en el mismo lugar donde ya estan sus datos, no lo resuelvas simplemente con un if por nombre dentro de la tarjeta 2. el campo tiene que quedar explicito en cada modulo, nada de valores por defecto oculto 3. muestralo en la tarjeta con los componentes, estilos que ya usa el dashboard, debe de leerse como texto, no solo por el color. No hacer o fuera de alcance: esto es solo un dato visible, NO cambies permisos, rutas, ni quien puede ver cada modulo, nNO toques otros textos ni el diseno, no agregues dependencias, Para verificar: corre las pruebas y el lint del proyecto, agrega o ajusta una prueba qque confirme que EDGE y AI muentran interno y que el resto muestra publico, si puedes levantar el dashboard con ayuda de playwright mcp o similares, comprueba que ninguna tarjeta queda sin nivel, Entregar: trabaja en una rama nueva, sin subirlo y sin desplegarlo , al terminar pasame los archivos cambiados, el resultado de las pruebas y lo que pudiste verificar, si tienes dudas porque algo es ambiguo por ejemplo, no dudes en consultarme, preguntame antes de asumir",
   "respuestaAgente": null,
   "respuestas": [],
   "cierre": null
