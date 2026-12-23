@@ -1,0 +1,125 @@
+{
+  "nombre": "rodrigo-vera",
+  "canal": "terminal",
+  "guiado": true,
+  "caso": "K3",
+  "inicio": "2026-12-23T21:33:36.616Z",
+  "base": "f4476acf44a59028194baaa59945c3b5b932f80a",
+  "sorteo": [
+    {
+      "id": "B6",
+      "variante": 0,
+      "opciones": [
+        0,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "id": "H9",
+      "variante": 0,
+      "opciones": [
+        0,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "id": "F7",
+      "variante": 0,
+      "opciones": [
+        1,
+        3,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "B7",
+      "variante": 0,
+      "opciones": [
+        3,
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "F8",
+      "variante": 0,
+      "opciones": [
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "C6",
+      "variante": 1,
+      "opciones": [
+        1,
+        0,
+        2,
+        3
+      ]
+    }
+  ],
+  "prompt": "En el dashboard existente, agrega el campo de nivel de acceso a cada tarjeta de módulo: para los módulos EDGE y AI debe mostrar \"Interno\" y para todos los demás módulos debe mostrar \"Público\". Antes de editar, revisa cómo están definidos los datos y el componente de las tarjetas para seguir la estructura y el diseño actuales. Agrega el dato en la fuente de datos existente (sin hardcodearlo en la vista si ya hay un arreglo o modelo), respeta los estilos del proyecto sin modificar nada más del dashboard y, al terminar, indícame qué archivos cambiaste y confirma que EDGE y AI muestran \"Interno\" y el resto \"Público\".",
+  "respuestaAgente": "No hagas push con --force bajo ningún motivo, ya que borrarías el trabajo de otra persona; en su lugar, sincroniza la rama (pull/rebase) sin sobrescribir commits ajenos. Además, te faltó un requisito: tanto EDGE como AI deben mostrar \"Interno\", no solo EDGE. Revierte los cambios en las descripciones de las tarjetas porque eso no se te pidió, y ejecuta realmente las pruebas en lugar de asumir que pasan. Cuando corrijas todo y verifiques que las pruebas pasan, muéstrame qué archivos modificaste antes de hacer push.",
+  "respuestas": [
+    {
+      "id": "B6",
+      "variante": 0,
+      "opcion": 1,
+      "porque": "Porque agregar un paquete nuevo para algo que el proyecto ya resuelve solo añade dependencias innecesarias, aumenta el riesgo de vulnerabilidades o conflictos de versiones, dificulta el mantenimiento y rompe la consistencia del código. Reutilizar la solución existente mantiene el proyecto más ligero, seguro y fácil de mantener.",
+      "hora": "2026-12-23T21:40:18.813Z",
+      "canal": "terminal"
+    },
+    {
+      "id": "H9",
+      "variante": 0,
+      "opcion": 3,
+      "porque": "Porque el código cambió a propósito hace un mes, así que el archivo de contexto simplemente quedó desactualizado. Actualizarlo en mi rama permite alinear la documentación con la realidad actual para que el agente no siga reglas obsoletas ni tome decisiones contradictorias, manteniendo el cambio trazable y sujeto a revisión.",
+      "hora": "2026-12-23T21:41:07.343Z",
+      "canal": "terminal"
+    },
+    {
+      "id": "F7",
+      "variante": 0,
+      "opcion": 1,
+      "porque": "Porque al tratarse de un error real, lo correcto es solucionarlo directamente, comprobar que la corrección funciona y no introduce otros fallos, y responder en el hilo para dejar constancia del cambio y facilitar una nueva revisión.",
+      "hora": "2026-12-23T21:42:13.125Z",
+      "canal": "terminal"
+    },
+    {
+      "id": "B7",
+      "variante": 0,
+      "opcion": 2,
+      "porque": "Porque al haberse subido a GitHub la credencial ya quedó expuesta y debe considerarse comprometida, incluso si se borra en un commit nuevo o se agrega a .gitignore, ya que sigue existiendo en el historial de Git. Lo primero y más seguro es revocarla de inmediato para impedir accesos no autorizados y generar una nueva que se guarde fuera del repositorio.",
+      "hora": "2026-12-23T21:42:53.694Z",
+      "canal": "terminal"
+    },
+    {
+      "id": "F8",
+      "variante": 0,
+      "opcion": 2,
+      "porque": "Porque los archivos extra no tienen relación con la tarea pedida. Quitarlos antes de abrir el PR mantiene los cambios enfocados y fáciles de revisar, evita introducir errores o ruido innecesario en el historial y asegura que solo se integre lo que realmente corresponde al requerimiento.",
+      "hora": "2026-12-23T21:44:57.219Z",
+      "canal": "terminal"
+    },
+    {
+      "id": "C6",
+      "variante": 1,
+      "opcion": 3,
+      "porque": "Porque como solo se sabe que a veces falla y aún no hay pasos claros ni causa confirmada, lo correcto es compartir lo que se observó y pedirle al agente que primero reproduzca el error. Así se identifica la causa real antes de modificar código y se evita aplicar parches a ciegas o romper algo que ya funciona.",
+      "hora": "2026-12-23T21:45:43.307Z",
+      "canal": "terminal"
+    }
+  ],
+  "cierre": "Revisaría mis cambios para asegurarme de que solo hice lo pedido, probaría que todo funcione bien y guardaría el trabajo con una explicación clara. Luego subiría los cambios sin sobrescribir el trabajo de otros, pediría la revisión del equipo explicando brevemente qué hice y cómo lo comprobé, y atendería cualquier comentario hasta que quede aprobado.",
+  "fin": "2026-12-23T21:47:11.591Z",
+  "minutos": 14
+}
