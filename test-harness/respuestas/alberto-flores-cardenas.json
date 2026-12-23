@@ -93,6 +93,14 @@
       "porque": "Muchas veces es necesario tener un nuevo paquete dependiendo de la funcionalidad, puede ser algo visual o similar, tener la version fija ayuda al developer para revisar que se esta instalando y posteriormente evaluar los problemas.",
       "hora": "2026-12-23T21:49:48.252Z",
       "canal": "terminal"
+    },
+    {
+      "id": "C9",
+      "variante": 1,
+      "opcion": 1,
+      "porque": "Es muy posible que haya funciones que sean similares o simplemente que el agente haya alucinado, es buena practica que el autor reconozca las diferentes funciones de estas librerias que no conocemos.",
+      "hora": "2026-12-23T21:51:21.715Z",
+      "canal": "terminal"
     }
   ],
   "cierre": null
