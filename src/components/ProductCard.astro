@@ -8,9 +8,10 @@ interface Props {
   accentColor: string;
   tags: string[];
   status: 'active' | 'coming-soon' | 'beta';
+  team: string;
 }
 
-const { name, slug, description, icon, logo, accentColor, tags, status } = Astro.props;
+const { name, slug, description, icon, logo, accentColor, tags, status, team } = Astro.props;
 ---
 
 <a href={`/${slug}`} class="product-card" style={`--card-accent: ${accentColor};`}>
@@ -29,6 +30,7 @@ const { name, slug, description, icon, logo, accentColor, tags, status } = Astro
   </div>
   <h3 class="card-title">{name}</h3>
   <p class="card-description">{description}</p>
+  <p class="card-team">Equipo responsable: {team}</p>
   <div class="card-tags">
     {tags.map(tag => (
       <span class="tag">{tag}</span>
@@ -137,10 +139,14 @@ const { name, slug, description, icon, logo, accentColor, tags, status } = Astro
     color: var(--text-primary);
   }
 
-  .card-description {
+  .card-description,
+  .card-team {
     font-size: 0.875rem;
     line-height: 1.6;
     color: var(--text-secondary);
+  }
+
+  .card-description {
     flex: 1;
   }
 
