@@ -1,0 +1,74 @@
+{
+  "nombre": "noemi-rosio-vera-velasquez",
+  "canal": "terminal",
+  "guiado": true,
+  "caso": "K1",
+  "inicio": "2026-12-23T21:24:10.020Z",
+  "base": "f4476acf44a59028194baaa59945c3b5b932f80a",
+  "sorteo": [
+    {
+      "id": "H7",
+      "variante": 0,
+      "opciones": [
+        3,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "F7",
+      "variante": 1,
+      "opciones": [
+        1,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "B8",
+      "variante": 1,
+      "opciones": [
+        0,
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "C7",
+      "variante": 0,
+      "opciones": [
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "F9",
+      "variante": 1,
+      "opciones": [
+        0,
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "C9",
+      "variante": 1,
+      "opciones": [
+        3,
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "prompt": null,
+  "respuestaAgente": null,
+  "respuestas": [],
+  "cierre": null
+}
