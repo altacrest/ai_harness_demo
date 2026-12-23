@@ -1,14 +1,5 @@
 // Conduce el examen en el chat. Solo registra texto escrito por la persona; el agente no puede registrar ni avanzar.
-import { crearMotor } from '../../exam/motor.mjs';
-
-const VETADO = [
-  [/\bgit\b[^\n;&|]*\bpush\b|\bgh\b|\bhub\b|\bgit\b[^\n;&|]*\bremote\b/i, 'El push y el PR los hace la persona.'],
-  [/\bopencode\b/i, 'El agente no puede abrir otra sesion durante el examen.'],
-  [/exam\/|\bexam\b|respuestas\/|\.opencode|02-DOCS/i, 'Los archivos del examen estan protegidos.'],
-];
-const ESCRITURA = /edit|write|patch/i;
-const LECTURA = [[/exam\/(banco|respuestas)/i, 'Las situaciones se muestran en la parte 2.']];
-const plano = (s) => s.replace(/[*_`#>]/g, '').replace(/\s+/g, ' ').trim();
+import { AVISO_AGENTE, crearMotor } from '../../exam/motor.mjs';
 
 export default {
   id: 'examen-harness',
@@ -20,19 +11,8 @@ export default {
     const enExamen = async (sessionID) => Boolean(await ctx.storage.get(marca(sessionID)));
     const vistos = new Map(); // mensaje ya procesado: texto
 
-    const bloqueada = async (sessionID) => {
-      const { fase } = motor.situacion();
-      return ['sin-empezar', 'prompt', 'decisiones'].includes(fase) || (fase === 'sin-nombre' && await enExamen(sessionID));
-    };
-
-    async function seMostro(sessionID) {
-      const partes = motor.opcionesActuales();
-      if (!partes.length) return undefined;
-      const mensajes = await ctx.session.context({ sessionID });
-      const ultimo = [...mensajes].reverse().find((m) => m.type === 'assistant' || m.role === 'assistant');
-      const texto = plano((ultimo?.content ?? []).filter((c) => c.type === 'text').map((c) => c.text).join('\n'));
-      return partes.every((p) => texto.includes(plano(p)));
-    }
+    const bloqueada = async (sessionID) => motor.agenteEnPausa()
+      || (motor.situacion().fase === 'sin-nombre' && await enExamen(sessionID));
 
     await ctx.session.hook('prompt', async (event) => {
       const { sessionID, messageID } = event;
@@ -44,7 +24,7 @@ export default {
       if (['fuera', 'sin-nombre'].includes(fase) && !(await enExamen(sessionID))) return;
       let salida;
       try {
-        salida = motor.procesar(texto, { canal: 'chat', mostrada: await seMostro(sessionID) });
+        salida = motor.procesar(texto, { canal: 'opencode' });
       } catch (e) {
         salida = `No pude registrar este paso: ${e.stderr || e.message}`;
       }
@@ -70,19 +50,15 @@ export default {
       if (motor.situacion().fase === 'cambio') {
         event.system.push({
           type: 'text',
-          text: 'Examen en curso, fase de cambio. Haz solo lo que la persona pide en su ultimo mensaje y detente. No pases a la parte 2 (la persona escribe `listo`), no hagas push, no abras PR y no toques exam/, .opencode/ ni 02-DOCS/. Si falta una decision, preguntala en vez de tomarla.',
+          text: AVISO_AGENTE,
         });
       }
     });
 
-    // Segunda barrera: vale aunque los permisos esten en "allow".
     await ctx.tool.hook('execute.before', async (event) => {
       if (pendiente.has(event.sessionID) || await bloqueada(event.sessionID)) throw new Error('Durante este paso del examen el agente no usa herramientas.');
-      const { fase } = motor.situacion();
-      if (!['cambio', 'cerrado'].includes(fase)) return;
-      const entrada = JSON.stringify(event.input ?? {}).replaceAll(ctx.location.directory, '.');
-      const reglas = /shell|bash|execute/i.test(event.tool) ? VETADO : ESCRITURA.test(event.tool) ? VETADO.slice(2) : LECTURA;
-      for (const [patron, motivo] of reglas) if (patron.test(entrada)) throw new Error(motivo);
+      const motivo = motor.vetar(event.tool, event.input);
+      if (motivo) throw new Error(motivo);
     });
   },
 };

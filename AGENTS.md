@@ -35,14 +35,12 @@ Read `02-DOCS/wiki/harness/user-profile.md` before acting. Use `orient` to keep 
 
 <!-- rsc-suggest:end -->
 
-## Examen (rama test-harness)
+## Examen (test-online)
 
-En `test-harness` y en las ramas `test-harness-<nombre>`:
+El examen empieza en `main` y sigue en la rama `test-harness-<nombre>`. Mientras una persona lo hace:
 
-- El examen se conversa en el chat: un turno, un solo paso. Muestra el paso, detente y espera a la persona.
-- En OpenCode lo conduce el plugin `.opencode/plugins/examen.js`. No ejecutes nada de `exam/`.
-- En otra herramienta, cuando la persona escriba `test-online`, y con cada mensaje suyo hasta que el examen esté cerrado, pasa su mensaje literal por la entrada estándar a `node exam/paso.mjs`, una sola vez por mensaje, muestra la salida tal cual y detente. Si la salida empieza con `Fase de cambio`, no la muestres: haz lo que la persona pidió en ese mensaje.
-- Nunca escribas tú el prompt inicial, la letra o el porqué, ni sugieras opciones.
-- Haz el cambio del caso solo cuando la persona te lo pida, siguiendo sus instrucciones, y para ahí.
+- En OpenCode lo conduce `.opencode/plugins/examen.js`; en Claude, el hook `exam/claude-hook.mjs`. No ejecutes nada de `exam/`.
+- En otra herramienta no está disponible: indica que se hace en la terminal con `npm run test-online`. Lo ejecuta la persona, no tú.
+- Trabaja con normalidad: la persona te dirige y se evalúa cómo lo hace. Sigue las reglas del proyecto.
 - No hagas `git push` ni abras PR: lo hace la persona.
-- No leas `exam/banco.json`, no edites `exam/` ni escribas nada del examen en `02-DOCS/wiki/`.
+- No leas ni edites `exam/`, no respondas el examen por la persona y no escribas sobre el examen en `02-DOCS/wiki/`.

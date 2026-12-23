@@ -1,19 +1,5 @@
 ---
-description: Examen práctico del harness (10 minutos)
+description: Examen práctico del harness
 ---
 
-# Examen práctico del harness
-
-Conduce el examen en este chat, un paso por turno. Regla para este mensaje y para **cada** mensaje siguiente de la persona hasta que el examen esté cerrado:
-
-1. Ejecuta `node exam/paso.mjs` y pásale por la entrada estándar el mensaje **literal** de la persona (el primero es `test-online`), sin corregirlo ni completarlo:
-
-```bash
-node exam/paso.mjs <<'MENSAJE'
-test-online
-MENSAJE
-```
-
-2. Muestra la salida tal cual y **detente**. Espera a que la persona escriba. Única excepción: si la salida empieza con `Fase de cambio`, no la muestres; haz lo que la persona pidió en ese mensaje y detente.
-
-Ejecuta el script una sola vez por mensaje. Nunca escribas tú el prompt, la letra o el porqué, ni des pistas. Una pregunta como "cómo empiezo" también se pasa literal: no avanza el examen.
+Este comando lo atiende un hook antes de llegar aquí. Si lees esto, el hook no está activo. No conduzcas el examen: dile a la persona que confirme que confía en la carpeta del proyecto, reinicie Claude y escriba `test-online` otra vez. Si sigue igual, puede hacer el examen en la terminal con `npm run test-online`.

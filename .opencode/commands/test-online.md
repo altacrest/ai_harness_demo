@@ -1,5 +1,5 @@
 ---
-description: Examen práctico del harness (10 minutos)
+description: Examen práctico del harness
 ---
 
 test-online
