@@ -93,6 +93,14 @@
       "porque": "Porque al tratarse de un error real, lo correcto es solucionarlo directamente, comprobar que la corrección funciona y no introduce otros fallos, y responder en el hilo para dejar constancia del cambio y facilitar una nueva revisión.",
       "hora": "2026-12-23T21:42:13.125Z",
       "canal": "terminal"
+    },
+    {
+      "id": "B7",
+      "variante": 0,
+      "opcion": 2,
+      "porque": "Porque al haberse subido a GitHub la credencial ya quedó expuesta y debe considerarse comprometida, incluso si se borra en un commit nuevo o se agrega a .gitignore, ya que sigue existiendo en el historial de Git. Lo primero y más seguro es revocarla de inmediato para impedir accesos no autorizados y generar una nueva que se guarde fuera del repositorio.",
+      "hora": "2026-12-23T21:42:53.694Z",
+      "canal": "terminal"
     }
   ],
   "cierre": null
