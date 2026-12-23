@@ -119,5 +119,7 @@
       "canal": "terminal"
     }
   ],
-  "cierre": null
+  "cierre": "Realizamos las pruebas, code review, comprobaciones de contexto y actualizamos el archivo de contexto",
+  "fin": "2026-12-23T21:53:47.401Z",
+  "minutos": 26
 }
