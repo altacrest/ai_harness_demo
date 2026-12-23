@@ -101,6 +101,14 @@
       "porque": "Porque al haberse subido a GitHub la credencial ya quedó expuesta y debe considerarse comprometida, incluso si se borra en un commit nuevo o se agrega a .gitignore, ya que sigue existiendo en el historial de Git. Lo primero y más seguro es revocarla de inmediato para impedir accesos no autorizados y generar una nueva que se guarde fuera del repositorio.",
       "hora": "2026-12-23T21:42:53.694Z",
       "canal": "terminal"
+    },
+    {
+      "id": "F8",
+      "variante": 0,
+      "opcion": 2,
+      "porque": "Porque los archivos extra no tienen relación con la tarea pedida. Quitarlos antes de abrir el PR mantiene los cambios enfocados y fáciles de revisar, evita introducir errores o ruido innecesario en el historial y asegura que solo se integre lo que realmente corresponde al requerimiento.",
+      "hora": "2026-12-23T21:44:57.219Z",
+      "canal": "terminal"
     }
   ],
   "cierre": null
