@@ -8,9 +8,13 @@ interface Props {
   accentColor: string;
   tags: string[];
   status: 'active' | 'coming-soon' | 'beta';
+  /** Fecha ISO: AAAA-MM-DD */
+  lastModified: string;
 }
 
-const { name, slug, description, icon, logo, accentColor, tags, status } = Astro.props;
+const { name, slug, description, icon, logo, accentColor, tags, status, lastModified } = Astro.props;
+const [year, month, day] = lastModified.split('-');
+const lastModifiedLabel = `${day}/${month}/${year.slice(-2)}`;
 ---
 
 <a href={`/${slug}`} class="product-card" style={`--card-accent: ${accentColor};`}>
@@ -34,6 +38,9 @@ const { name, slug, description, icon, logo, accentColor, tags, status } = Astro
       <span class="tag">{tag}</span>
     ))}
   </div>
+  <p class="card-modified">
+    Última modificación: <time datetime={lastModified}>{lastModifiedLabel}</time>
+  </p>
   <div class="card-arrow">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <path d="M5 12h14M12 5l7 7-7 7"/>
@@ -160,6 +167,17 @@ const { name, slug, description, icon, logo, accentColor, tags, status } = Astro
     background: rgba(255,255,255,0.05);
     color: var(--text-muted);
     border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .card-modified {
+    font-size: 0.75rem;
+    line-height: 20px;
+    padding-right: 2rem;
+    color: var(--text-secondary);
+  }
+
+  .card-modified time {
+    font-family: var(--font-mono);
   }
 
   .card-arrow {
