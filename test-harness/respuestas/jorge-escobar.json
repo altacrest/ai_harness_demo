@@ -10,6 +10,11 @@
       "texto": "El dashboard ya existe. Cada tarjeta de módulo debe mostrar la fecha de su última revisión:\n- CORE, OMNIO y XENVIO: 15 de diciembre de 2026\n- ION, EDGE y AI: 1 de diciembre de 2026\n\nAntes de editar, explora (usa codebase-memory) y dime:\n1. Dónde se definen los módulos y sus datos, y dónde se renderiza la tarjeta.\n2. Si hay más módulos o vistas que usen esa tarjeta.\n3. Qué convención de fechas, textos/i18n y tests tiene el proyecto.\n4. Un plan con el cambio mínimo.\n\nCriterios:\n- La fecha vive junto a los demás datos del módulo, no con condicionales en la tarjeta.\n- Formato y estilo consistentes con lo existente.\n- Cuidado con la zona horaria: la fecha no debe mostrarse un día antes.\n- Sin refactors ni dependencias nuevas.\n\nNo edites hasta que yo apruebe el plan.",
       "hora": "2026-12-23T21:38:40.993Z",
       "canal": "claude"
+    },
+    {
+      "texto": "Apruebo el plan. Trabaja en la rama actual test-harness-jorge-escobar: no desbloquees main ni crees ramas o worktrees. Añade la ficha FTD, breve. No actualices rsc. Sigue en técnico.\n\nAjuste a la verificación: con output: 'server', el build puede no generar el HTML de la portada. Además del build, levanta el servidor con TZ=America/Los_Angeles, pide / y muéstrame la fecha renderizada en cada una de las 6 tarjetas.\n\nDeja los desajustes de PRODUCT.md y CLAUDE.md fuera de este cambio.\n\nAntes del commit, muéstrame el diff y el resultado de la verificación. No hagas commit hasta que yo lo apruebe.",
+      "hora": "2026-12-23T21:47:47.303Z",
+      "canal": "claude"
     }
   ],
   "cambio": null,
