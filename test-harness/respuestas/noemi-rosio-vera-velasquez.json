@@ -119,5 +119,7 @@
       "canal": "terminal"
     }
   ],
-  "cierre": null
+  "cierre": "1: compruebo el resultado ejecutar el build y las pruebas, abro el dashboard y verifico las\nseis tarjetas y que los demas siga funcionando\n2: reviso el diff completo para confirmar que solo cambio lo pedido, sin archivos ni\ndependencias de demas, \nse hace el commit en una rama de un mensaje claro y subo la rama, sin push directo a main\nabro un pull request que explique que cambio por que ,como se probo, y que no puedo verificar\nse espera las compreobaciones automaticas y se revisa, corregir en las mismas ramas y se responde los comentrios\ncon la aprobacion se integra y se verifica el dashboard en el entorno desplegado",
+  "fin": "2026-12-23T21:35:35.345Z",
+  "minutos": 11
 }
