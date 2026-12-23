@@ -101,6 +101,14 @@
       "porque": "Porque un plan largo es más fácil de controlar si queda escrito y se avanza por partes. Reviso el plan antes de empezar y compruebo cada parte, así detecto los errores pronto y no al final, y puedo retomar el trabajo si se pierde el contexto.",
       "hora": "2026-12-23T21:30:29.053Z",
       "canal": "terminal"
+    },
+    {
+      "id": "F9",
+      "variante": 1,
+      "opcion": 2,
+      "porque": "Porque el error dice qué falló, y el PR no está listo hasta que las comprobaciones pasen. Lo corrijo en la misma rama para que el arreglo quede junto al cambio y se vuelva a comprobar, sin integrar código roto ni repetir a ciegas.",
+      "hora": "2026-12-23T21:30:53.088Z",
+      "canal": "terminal"
     }
   ],
   "cierre": null
