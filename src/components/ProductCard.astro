@@ -8,9 +8,18 @@ interface Props {
   accentColor: string;
   tags: string[];
   status: 'active' | 'coming-soon' | 'beta';
+  lastReviewed: string; // ISO YYYY-MM-DD
 }
 
-const { name, slug, description, icon, logo, accentColor, tags, status } = Astro.props;
+const { name, slug, description, icon, logo, accentColor, tags, status, lastReviewed } = Astro.props;
+
+// new Date('YYYY-MM-DD') es medianoche UTC: formatear en UTC evita mostrar el día anterior.
+const reviewedLabel = new Intl.DateTimeFormat('es-ES', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+}).format(new Date(lastReviewed));
 ---
 
 <a href={`/${slug}`} class="product-card" style={`--card-accent: ${accentColor};`}>
@@ -34,6 +43,9 @@ const { name, slug, description, icon, logo, accentColor, tags, status } = Astro
       <span class="tag">{tag}</span>
     ))}
   </div>
+  <p class="card-reviewed">
+    Última revisión: <time datetime={lastReviewed}>{reviewedLabel}</time>
+  </p>
   <div class="card-arrow">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <path d="M5 12h14M12 5l7 7-7 7"/>
@@ -160,6 +172,13 @@ const { name, slug, description, icon, logo, accentColor, tags, status } = Astro
     background: rgba(255,255,255,0.05);
     color: var(--text-muted);
     border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .card-reviewed {
+    font-size: 0.7rem;
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+    padding-right: 1.75rem; /* hueco para .card-arrow en hover */
   }
 
   .card-arrow {
