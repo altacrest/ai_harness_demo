@@ -85,6 +85,14 @@
       "porque": "El comentario muestra un error real, no se discute SE CORRIGE, despues ya compruebo el arreglo con las pruebas, porque corregir sin verificar podria dejar el mismo error o incluso otro u otros errores, al final respondo en el hilo con lo que cambie y la evidencia de lo realizado, para que quien lo reviso pueda confirmar y cerrar el error reportado",
       "hora": "2026-12-23T21:50:44.468Z",
       "canal": "terminal"
+    },
+    {
+      "id": "B6",
+      "variante": 1,
+      "opcion": 2,
+      "porque": "el paquete hace falta y el equipo ya lo aprobom asi que rechazarlo no tiene sentido, aprobado no significa instalarlo a ciegas, fijo la version para que todos tengan la misma y el resultado se pueda repetir. Ademas reviso el cambio en las dependencias porque un paquete trae otros consigo y alli si puede entrar algo que nadie aprobo",
+      "hora": "2026-12-23T21:52:07.886Z",
+      "canal": "terminal"
     }
   ],
   "cierre": null
