@@ -27,6 +27,13 @@
     ],
     "sinCommit": []
   },
-  "justificacion": [],
+  "justificacion": [
+    {
+      "pregunta": "¿Qué le pediste al agente y por qué se lo pediste así?",
+      "respuesta": "para no tener un consumo de tokens alto se tiene que hacer pregutnas consisas y al ser una accion sencilla no se requiere muchas palabras",
+      "hora": "2026-12-23T21:58:03.614Z",
+      "canal": "claude"
+    }
+  ],
   "cierre": null
 }
