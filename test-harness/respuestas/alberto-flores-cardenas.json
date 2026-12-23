@@ -85,6 +85,14 @@
       "porque": "podrian existir personas que esten trabajando sobre los mismos componentes los cuales podrian ser funcionalidades paralelas o incluso compartir el problema que nosotros intentamos solucionar asi que es necesario ver si el conflicto esta de parte de algun miembro del equipo",
       "hora": "2026-12-23T21:46:14.101Z",
       "canal": "terminal"
+    },
+    {
+      "id": "B6",
+      "variante": 0,
+      "opcion": 2,
+      "porque": "Muchas veces es necesario tener un nuevo paquete dependiendo de la funcionalidad, puede ser algo visual o similar, tener la version fija ayuda al developer para revisar que se esta instalando y posteriormente evaluar los problemas.",
+      "hora": "2026-12-23T21:49:48.252Z",
+      "canal": "terminal"
     }
   ],
   "cierre": null
