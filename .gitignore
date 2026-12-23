@@ -206,3 +206,6 @@ pnpm-debug.log*
 .claude/skills/impeccable/scripts/bin/
 .impeccable/bin/
 .impeccable/config.local.json
+
+# rsc local state (hooks, seals, logs) and managed skill links — machine-local
+.claude/commands/rsc-ship.md
