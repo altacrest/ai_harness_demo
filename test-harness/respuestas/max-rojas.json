@@ -49,6 +49,12 @@
       "respuesta": "No tuve que corregirle nada importante, pero tampoco me fié solo de que dijera \"listo\". Abrí el dashboard y revisé las seis tarjetas una por una contra el mapeo que le había dado: CORE y EDGE con Operaciones, OMNIO y XENVIO con Comercio, ION y AI con Plataforma. Luego miré los archivos que dijo haber tocado: confirmé que el equipo quedó guardado junto a los demás datos de cada módulo (no escrito a mano en cada tarjeta) y que no había cambios fuera de lo pedido. También revisé que el dato se viera con el mismo estilo del resto. Como todo coincidía, lo di por bueno.",
       "hora": "2026-12-23T21:52:06.734Z",
       "canal": "claude"
+    },
+    {
+      "pregunta": "¿Cómo comprobaste el resultado?",
+      "respuesta": "Primero abrí el dashboard en el navegador y recargué la página para asegurarme de que veía la versión nueva y no algo guardado de antes. Luego recorrí las seis tarjetas y en cada una comparé el equipo que aparecía con el mapeo que le di al agente: CORE y EDGE con Operaciones, OMNIO y XENVIO con Comercio, ION y AI con Plataforma.",
+      "hora": "2026-12-23T21:53:11.116Z",
+      "canal": "claude"
     }
   ],
   "cierre": null
