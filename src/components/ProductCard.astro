@@ -8,9 +8,10 @@ interface Props {
   accentColor: string;
   tags: string[];
   status: 'active' | 'coming-soon' | 'beta';
+  access: 'Público' | 'Interno';
 }
 
-const { name, slug, description, icon, logo, accentColor, tags, status } = Astro.props;
+const { name, slug, description, icon, logo, accentColor, tags, status, access } = Astro.props;
 ---
 
 <a href={`/${slug}`} class="product-card" style={`--card-accent: ${accentColor};`}>
@@ -26,6 +27,7 @@ const { name, slug, description, icon, logo, accentColor, tags, status } = Astro
         {status === 'coming-soon' ? 'Próximamente' : 'Beta'}
       </span>
     )}
+    <span class="badge badge-access">{access}</span>
   </div>
   <h3 class="card-title">{name}</h3>
   <p class="card-description">{description}</p>
@@ -128,6 +130,12 @@ const { name, slug, description, icon, logo, accentColor, tags, status } = Astro
     background: rgba(180, 151, 221, 0.15);
     color: var(--accent-purple);
     border: 1px solid rgba(180, 151, 221, 0.3);
+  }
+
+  .badge-access {
+    background: rgba(255,255,255,0.05);
+    color: var(--text-secondary);
+    border: 1px solid rgba(255,255,255,0.08);
   }
 
   .card-title {
