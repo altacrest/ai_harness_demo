@@ -37,6 +37,13 @@
     ],
     "sinCommit": []
   },
-  "justificacion": [],
+  "justificacion": [
+    {
+      "pregunta": "¿Qué le pediste al agente y por qué se lo pediste así?",
+      "respuesta": "Le pedí al agente que mostrara el equipo responsable en cada tarjeta del dashboard, dándole el mapeo completo (CORE y EDGE → Operaciones; OMNIO y XENVIO → Comercio; ION y AI → Plataforma) para que no adivinara nada. También le pedí que guardara ese dato junto a la info de cada módulo en vez de escribirlo a mano en cada tarjeta, así se corrige en un solo lugar si un equipo cambia. Le dije que mantuviera el mismo estilo y que no tocara nada más. Al final le pedí que me dijera qué archivos cambió y cómo comprobó que las seis tarjetas muestran el equipo correcto. No mencioné que soy de XENVIO porque no cambia nada.",
+      "hora": "2026-12-23T21:46:30.134Z",
+      "canal": "claude"
+    }
+  ],
   "cierre": null
 }
