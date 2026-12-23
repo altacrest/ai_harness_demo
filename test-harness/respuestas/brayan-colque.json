@@ -32,6 +32,13 @@
     ],
     "sinCommit": []
   },
-  "justificacion": [],
+  "justificacion": [
+    {
+      "pregunta": "¿Qué le pediste al agente y por qué se lo pediste así?",
+      "respuesta": "le pedi que revise las tarjetas y que siga el estilo existente, que guarde el nivel de acceso junto a los datos de cada modulo y que no cambie nada que no sea necesario para ese dato",
+      "hora": "2026-12-23T21:57:48.826Z",
+      "canal": "claude"
+    }
+  ],
   "cierre": null
 }
