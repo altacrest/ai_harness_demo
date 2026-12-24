@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProductCard from "../components/ProductCard.astro";
-import { modules as products } from "../data/modules";
+import { coreModules, extendedModules } from "../data/modules";
 ---
 
 <BaseLayout title="Dashboard">
@@ -12,7 +12,7 @@ import { modules as products } from "../data/modules";
       <span class="hero-highlight">Orquestación Logística Inteligente</span>
     </h1>
     <p class="hero-subtitle">
-      Explora los {products.length} pilares del ecosistema NOVACREST. Cada
+      Explora los {coreModules.length} pilares del ecosistema NOVACREST. Cada
       módulo cubre un producto clave del sistema nervioso centralizado para
       cadenas de suministro modernas.
     </p>
@@ -35,9 +35,33 @@ import { modules as products } from "../data/modules";
   </section>
 
   <section class="grid">
-    {products.map((product) => (
+    {coreModules.map((product) => (
       <ProductCard {...product} />
     ))}
+  </section>
+
+  <section class="extended-section">
+    <h2 class="section-heading">Ecosistema Extendido</h2>
+    <div class="extended-grid">
+      {extendedModules.map((mod) => (
+        <a
+          href={`/${mod.slug}`}
+          class="extended-card"
+          style={`--card-accent: ${mod.accentColor};`}
+        >
+          <div class="extended-glow"></div>
+          <div class="extended-header">
+            <img
+              src={mod.logo}
+              alt={mod.logoAlt ?? mod.name}
+              class="extended-logo"
+            />
+          </div>
+          <h3 class="extended-title">{mod.name}</h3>
+          <p class="extended-description">{mod.shortDescription}</p>
+        </a>
+      ))}
+    </div>
   </section>
 </BaseLayout>
 
@@ -129,8 +153,98 @@ import { modules as products } from "../data/modules";
     margin: 2rem 0 3rem;
   }
 
+  /* Extended Ecosystem */
+  .extended-section {
+    margin: 0 0 3rem;
+  }
+
+  .section-heading {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .extended-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .extended-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 1.25rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .extended-card:hover {
+    border-color: var(--card-accent);
+    background: var(--bg-card-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4),
+      0 0 60px color-mix(in srgb, var(--card-accent) 10%, transparent);
+  }
+
+  .extended-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--card-accent), transparent);
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+
+  .extended-card:hover .extended-glow {
+    opacity: 1;
+  }
+
+  .extended-header {
+    display: flex;
+    align-items: center;
+    min-height: 28px;
+  }
+
+  .extended-logo {
+    height: 24px;
+    width: auto;
+    max-width: 130px;
+    object-fit: contain;
+    filter: brightness(0.95);
+    transition: filter 0.3s;
+  }
+
+  .extended-card:hover .extended-logo {
+    filter: brightness(1.1);
+  }
+
+  .extended-title {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text-primary);
+  }
+
+  .extended-description {
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+
   @media (max-width: 768px) {
-    .grid {
+    .grid,
+    .extended-grid {
       grid-template-columns: 1fr;
     }
     .hero-stats {

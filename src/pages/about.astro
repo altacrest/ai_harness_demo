@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { modules } from '../data/modules';
+import { coreModules, extendedModules } from '../data/modules';
 ---
 
 <BaseLayout title="Acerca">
@@ -25,9 +25,23 @@ import { modules } from '../data/modules';
       </section>
 
       <section class="block">
-        <h2>Los {modules.length} Módulos</h2>
+        <h2>Los {coreModules.length} Módulos</h2>
         <div class="modules-list">
-          {modules.map((mod) => (
+          {coreModules.map((mod) => (
+            <a href={`/${mod.slug}`} class="module-item" style={`--m-color: ${mod.accentColor};`}>
+              <img src={mod.logo} alt={mod.logoAlt ?? mod.name} class="module-logo" />
+              <div>
+                <strong>{mod.aboutTitle ?? mod.name}</strong> — {mod.aboutSummary}
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Ecosistema Extendido</h2>
+        <div class="modules-list">
+          {extendedModules.map((mod) => (
             <a href={`/${mod.slug}`} class="module-item" style={`--m-color: ${mod.accentColor};`}>
               <img src={mod.logo} alt={mod.logoAlt ?? mod.name} class="module-logo" />
               <div>
