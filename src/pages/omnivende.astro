@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProductPage from "../components/ProductPage.astro";
+---
+
+<BaseLayout title="OMNIVENDE">
+  <ProductPage
+    title="OMNIVENDE"
+    subtitle="Plataforma de marketplace multi-vendor para lanzar centros comerciales online. Tiendas independientes bajo un mismo techo digital, checkout single-cart, comisiones y fulfillment sincronizado."
+    accentColor="#DD97B4"
+    logo="/logos/omnivende.svg"
+    concepts={[
+      {
+        title: "Marketplace Multi-Vendor",
+        description:
+          "Permite a marcas, operadores 3PL o grupos comerciales lanzar un mall digital donde múltiples vendedores operan con vitrinas independientes dentro de una misma plataforma.",
+      },
+      {
+        title: "Checkout Single-Cart",
+        description:
+          "Los compradores combinan productos de distintos sellers en un único carrito y completan el pago en una sola transacción sin fricción.",
+      },
+      {
+        title: "Gestión Integrada de Comisiones",
+        description:
+          "Automatiza reglas de comisión, liquidación por vendedor y distribución financiera de cada orden multi-seller desde el panel del marketplace.",
+      },
+      {
+        title: "Tráfico Compartido entre Tiendas",
+        description:
+          "Las tiendas independientes comparten audiencias y fuentes de demanda dentro del ecosistema común para reducir costos de adquisición de clientes (CAC).",
+      },
+      {
+        title: "Fulfillment Nativo NOVACREST",
+        description:
+          "Conecta cada venta directamente con OMNIO, CORE y XENVIO para dividir órdenes por vendedor/almacén, sincronizar inventario y despachar sin intervención manual.",
+      },
+    ]}
+    keyTakeaways={[
+      "Lanzamiento de marketplaces multi-vendor con storefronts independientes",
+      "Experiencia single-cart para pedidos con múltiples vendedores",
+      "Administración automatizada de comisiones y reglas por seller",
+      "Fulfillment y stock sincronizados de extremo a extremo con OMNIO y CORE",
+    ]}
+    relatedModules={[
+      { name: "OMNIO", slug: "omnio", color: "#7db4e8" },
+      { name: "CORE", slug: "core", color: "#4FC3F7" },
+      { name: "ION", slug: "ion", color: "#b497dd" },
+    ]}
+  />
+</BaseLayout>

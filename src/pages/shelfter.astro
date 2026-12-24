@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProductPage from "../components/ProductPage.astro";
+---
+
+<BaseLayout title="SHELFTER">
+  <ProductPage
+    title="SHELFTER"
+    subtitle="App móvil y de quiosco para control de inventario y gestión de stock en tiempo real. Escaneo de barcodes desde dispositivos estándar, seguimiento por bin y SKU, y creación asistida de catálogo con IA."
+    accentColor="#15DEF9"
+    logo="/logos/shelfter.svg"
+    concepts={[
+      {
+        title: "Control Móvil y por Quiosco",
+        description:
+          "Gestiona stock, ejecuta ajustes de inventario y atiende procesos de fulfillment directamente desde smartphones o quioscos sin depender de terminales fijas ni hardware propietario.",
+      },
+      {
+        title: "Escaneo de Barcodes y Tracking por Bin",
+        description:
+          "Usa la cámara del dispositivo o scanners Bluetooth compatibles para leer SKUs, barcodes, bins, lotes, números de serie y tracking numbers con consulta inmediata de historial.",
+      },
+      {
+        title: "Live Cycle Counting sin Pausas",
+        description:
+          "Ejecuta conteos cíclicos en vivo y recepción rápida (rapid receiving) sin detener la operación del almacén, además de impresión de barcode labels on-demand.",
+      },
+      {
+        title: "AI Catalog Builder",
+        description:
+          "Genera registros de inventario y listados de producto a partir de una fotografía, un barcode o texto, completando descripciones, identificadores y cantidades en segundos.",
+      },
+      {
+        title: "Sincronización y Escala Multi-Ubicación",
+        description:
+          "Visibilidad unificada entre dispositivos y almacenes: escala desde un estante individual hasta operaciones multi-ubicación y multi-warehouse conectadas al ecosistema NOVACREST.",
+      },
+    ]}
+    keyTakeaways={[
+      "Operación móvil desde smartphones o quioscos con scanners Bluetooth compatibles",
+      "Visibilidad en tiempo real por SKU, bin, lote y número de serie",
+      "Cycle counting en vivo sin cerrar ni pausar el warehouse",
+      "AI Catalog Builder para alta rápida de productos desde foto, barcode o texto",
+      "Integrado de forma nativa con EDGE, CORE y el resto del ecosistema NOVACREST",
+    ]}
+    relatedModules={[
+      { name: "EDGE", slug: "edge", color: "#66BB6A" },
+      { name: "CORE", slug: "core", color: "#4FC3F7" },
+      { name: "OMNIO", slug: "omnio", color: "#7db4e8" },
+    ]}
+  />
+</BaseLayout>

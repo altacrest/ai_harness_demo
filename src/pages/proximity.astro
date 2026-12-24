@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProductPage from "../components/ProductPage.astro";
+---
+
+<BaseLayout title="PROXIMITY">
+  <ProductPage
+    title="PROXIMITY"
+    subtitle="Inteligencia de enrutamiento por proximidad y selección óptima de nodos de fulfillment. Evalúa geolocalización e inventario en toda la red para garantizar la ruta más corta y eficiente."
+    accentColor="#12F2F2"
+    logo="/logos/proximity.svg"
+    concepts={[
+      {
+        title: "Proximity-Based Order Routing",
+        description:
+          "Analiza la dirección de entrega o código postal del destinatario y ordena almacenes, 3PLs y tiendas disponibles según su distancia geográfica al punto final.",
+      },
+      {
+        title: "Selección Óptima de Nodos de Fulfillment",
+        description:
+          "Combina cercanía geográfica con disponibilidad real de inventario para asignar cada pedido al nodo capaz de despachar al menor costo y en el menor tiempo.",
+      },
+      {
+        title: "Planificación Completa Antes del Despacho",
+        description:
+          "Calcula la ruta óptima de cumplimiento antes de iniciar el picking, minimizando envíos divididos (split shipments) y recorridos innecesarios.",
+      },
+      {
+        title: "Reducción de Costos y Tiempos de Tránsito",
+        description:
+          "Al acortar zonas de envío entre el warehouse y el cliente final, disminuye tarifas de transporte y mejora los tiempos de entrega.",
+      },
+      {
+        title: "Núcleo de OMNIO y Ecosistema",
+        description:
+          "Trabaja en conjunto con OMNIO para el enrutamiento distribuido de órdenes, XENVIO para rate shopping y ENDZONE para entrega de última milla.",
+      },
+    ]}
+    keyTakeaways={[
+      "Enrutamiento por geolocalización hacia el nodo de fulfillment más cercano",
+      "Evaluación combinada de distancia geográfica e inventario en tiempo real",
+      "Menor cantidad de split shipments y reducción de zonas de envío",
+      "Integrado con OMNIO, XENVIO, FLUACY y ENDZONE",
+    ]}
+    relatedModules={[
+      { name: "OMNIO", slug: "omnio", color: "#7db4e8" },
+      { name: "AI", slug: "ai", color: "#97ddd2" },
+      { name: "ENDZONE", slug: "endzone", color: "#05D3FE" },
+    ]}
+  />
+</BaseLayout>

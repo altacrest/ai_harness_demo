@@ -1,75 +1,20 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ProductCard from '../components/ProductCard.astro';
-
-const products = [
-  {
-    name: 'CORE',
-    slug: 'core',
-    description: 'Full WMS para centros de distribución y 3PLs. Arquitectura multi-tenant con workflows específicos por cliente, automatización de facturación e integración robótica.',
-    logo: '/logos/core.svg',
-    accentColor: '#4FC3F7',
-    tags: ['WMS', '3PL', 'Multi-Tenant', 'Robotics'],
-    status: 'active' as const,
-  },
-  {
-    name: 'OMNIO',
-    slug: 'omnio',
-    description: 'Gestión distribuida de órdenes con sincronización de inventario en tiempo real y enrutamiento inteligente por proximidad. Precisión zero-error en todos los canales.',
-    logo: '/logos/omnio.svg',
-    accentColor: '#7db4e8',
-    tags: ['OMS', 'Proximity Routing', 'Order Splitting', 'Go + Dragonfly'],
-    status: 'active' as const,
-  },
-  {
-    name: 'XENVIO',
-    slug: 'xenvio',
-    description: 'Rate shopping multi-carrier y generación de etiquetas — 50+ carriers. Rate shopping en tiempo real entre carriers regionales, internacionales y principales.',
-    logo: '/logos/xenvio.svg',
-    accentColor: '#ddb897',
-    tags: ['Shipping', 'Rate Shopping', 'Labels', '50+ Carriers'],
-    status: 'active' as const,
-  },
-  {
-    name: 'ION',
-    slug: 'ion',
-    description: 'La plataforma de integración AI-native que hace cada conexión inteligente, sin esfuerzo y siempre activa. Powered by ionMind + ionFlow + ionCLI.',
-    logo: '/logos/ion.svg',
-    accentColor: '#b497dd',
-    tags: ['iPaaS', 'Visual Flows', 'Headless Daemon', 'Auto-API'],
-    status: 'active' as const,
-  },
-  {
-    name: 'EDGE',
-    slug: 'edge',
-    description: 'Ejecución de warehouse y manejo de materiales — armonía entre humanos y robots. Integración nativa con ASRS, AMR y sistemas de automatización.',
-    logo: '/logos/edge.svg',
-    accentColor: '#66BB6A',
-    tags: ['Warehouse', 'Execution', 'Material Handling', 'Labor Mgmt'],
-    status: 'active' as const,
-  },
-  {
-    name: 'AI',
-    slug: 'ai',
-    description: 'Inteligencia centralizada del ecosistema. Dashboards unificados, business intelligence en tiempo real, insights con IA y reportes personalizados — todo en un solo lugar.',
-    logo: '/logos/novacrest.svg',
-    accentColor: '#97ddd2',
-    tags: ['Intelligence', 'Dashboards', 'ML Forecasting', 'Analytics'],
-    status: 'active' as const,
-  },
-];
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { modules as products } from "../data/modules";
 ---
 
 <BaseLayout title="Dashboard">
   <section class="hero">
     <div class="hero-badge">ECOSISTEMA NOVACREST</div>
     <h1 class="hero-title">
-      La Plataforma de
+      La Plataforma de{" "}
       <span class="hero-highlight">Orquestación Logística Inteligente</span>
     </h1>
     <p class="hero-subtitle">
-      Explora los 6 pilares del ecosistema NOVACREST. Cada módulo cubre un producto clave
-      del sistema nervioso centralizado para cadenas de suministro modernas.
+      Explora los {products.length} pilares del ecosistema NOVACREST. Cada
+      módulo cubre un producto clave del sistema nervioso centralizado para
+      cadenas de suministro modernas.
     </p>
     <div class="hero-stats">
       <div class="stat">
@@ -90,7 +35,7 @@ const products = [
   </section>
 
   <section class="grid">
-    {products.map(product => (
+    {products.map((product) => (
       <ProductCard {...product} />
     ))}
   </section>
@@ -124,7 +69,11 @@ const products = [
   }
 
   .hero-highlight {
-    background: linear-gradient(135deg, var(--accent-green), var(--accent-cyan));
+    background: linear-gradient(
+      135deg,
+      var(--accent-green),
+      var(--accent-cyan)
+    );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;

@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProductPage from "../components/ProductPage.astro";
+---
+
+<BaseLayout title="TEMPLATEMAKR">
+  <ProductPage
+    title="TEMPLATEMAKR"
+    subtitle="Generación automatizada de documentos y etiquetas conformes a estándar a escala. Emisión instantánea de labels SSCC, GS1 y LTL integrada al flujo operativo sin incrementar la latencia."
+    accentColor="#15DEF9"
+    logo="/logos/templatemakr.svg"
+    concepts={[
+      {
+        title: "Labels SSCC, GS1 y LTL",
+        description:
+          "Genera etiquetas logísticas estandarizadas para pallets, cajas y envíos LTL cumpliendo con requisitos GS1 y códigos SSCC directamente dentro de la operación.",
+      },
+      {
+        title: "Compliance Automatizado",
+        description:
+          "Elimina errores manuales de etiquetado y documentación mediante plantillas validadas que aseguran el cumplimiento con retailers, carriers y socios comerciales.",
+      },
+      {
+        title: "Generación sin Latencia Adicional",
+        description:
+          "Diseñado para operar en alto volumen durante el packing y despacho, produciendo documentos y etiquetas al instante sin frenar la línea del warehouse.",
+      },
+      {
+        title: "Plantillas Modulares y Reutilizables",
+        description:
+          "Centraliza formatos de etiquetas, packing slips y documentación operativa por cliente o canal de venta dentro de una arquitectura modular.",
+      },
+      {
+        title: "Integración Nativa con el Ecosistema",
+        description:
+          "Se conecta con CORE, OMNIO y XENVIO para tomar datos de órdenes, bultos y carriers y emitir la documentación exacta en el momento del despacho.",
+      },
+    ]}
+    keyTakeaways={[
+      "Emisión automatizada de etiquetas SSCC, GS1 y LTL",
+      "Cumplimiento estandarizado sin fricción operativa ni latencia extra",
+      "Plantillas configurables por cliente, carrier y canal",
+      "Integrado con CORE, OMNIO y XENVIO en el flujo de despacho",
+    ]}
+    relatedModules={[
+      { name: "CORE", slug: "core", color: "#4FC3F7" },
+      { name: "XENVIO", slug: "xenvio", color: "#ddb897" },
+      { name: "OMNIO", slug: "omnio", color: "#7db4e8" },
+    ]}
+  />
+</BaseLayout>
