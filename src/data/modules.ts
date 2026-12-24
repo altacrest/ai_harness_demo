@@ -108,8 +108,8 @@ export const modules: ModuleInfo[] = [
     status: 'active',
   },
   {
-    name: 'TEMPLATEMAKR',
-    slug: 'templatemakr',
+    name: 'TEMPLATEMAKER',
+    slug: 'templatemaker',
     description:
       'Generación automatizada de documentos y etiquetas conformes a estándar a gran escala. Emisión instantánea de labels SSCC, GS1 y LTL sin añadir latencia operativa.',
     aboutSummary:
