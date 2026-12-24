@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProductPage from "../components/ProductPage.astro";
+---
+
+<BaseLayout title="FLUACY">
+  <ProductPage
+    title="FLUACY"
+    subtitle="Motor de demand forecasting con machine learning y posicionamiento predictivo de stock. Anticipa quiebres de inventario, planifica reposiciones y pre-posiciona productos cerca del consumidor."
+    accentColor="#97DDD2"
+    logo="/logos/fluacy.svg"
+    concepts={[
+      {
+        title: "ML Demand Forecasting",
+        description:
+          "Modelos de machine learning analizan históricos de venta, estacionalidad y patrones por canal para proyectar la demanda futura por SKU y región.",
+      },
+      {
+        title: "Posicionamiento Predictivo de Stock",
+        description:
+          "Determina qué inventario conviene distribuir y en qué centros de cumplimiento para pre-posicionar stock más cerca de la demanda esperada.",
+      },
+      {
+        title: "Prevención de Stockouts y Purchase Orders",
+        description:
+          "Detecta riesgos de quiebre de stock con anticipación y asiste en la preparación de purchase orders para mantener continuidad operativa.",
+      },
+      {
+        title: "Put-Away Inteligente",
+        description:
+          "Alimenta estrategias de almacenamiento localizado alineando la ubicación del inventario con las proyecciones de rotación y envío.",
+      },
+      {
+        title: "Sinergia con OMNIO y AI",
+        description:
+          "Integra sus predicciones con OmniOrders (OMNIO) y Novacrest Intelligence (AI) para optimizar redistribuciones, reducir costos de tránsito y evitar ventas perdidas.",
+      },
+    ]}
+    keyTakeaways={[
+      "Pronóstico de demanda basado en machine learning por SKU y zona",
+      "Posicionamiento predictivo de stock cerca del consumidor final",
+      "Detección temprana de stockouts y soporte para purchase orders",
+      "Integrado con OMNIO, CORE y Novacrest Intelligence (AI)",
+    ]}
+    relatedModules={[
+      { name: "AI", slug: "ai", color: "#97ddd2" },
+      { name: "OMNIO", slug: "omnio", color: "#7db4e8" },
+      { name: "PROXIMITY", slug: "proximity", color: "#12F2F2" },
+    ]}
+  />
+</BaseLayout>

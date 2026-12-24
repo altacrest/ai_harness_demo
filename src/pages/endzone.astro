@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProductPage from "../components/ProductPage.astro";
+---
+
+<BaseLayout title="ENDZONE">
+  <ProductPage
+    title="ENDZONE"
+    subtitle="Orquestación de entregas last-mile y red hub-to-truck. Convierte espacios retail, smart lockers y nodos asociados en puntos PUDO y BOPIS unificados sin inversión en flota propia."
+    accentColor="#05D3FE"
+    logo="/logos/endzone.svg"
+    concepts={[
+      {
+        title: "Red Unificada de Puntos PUDO",
+        description:
+          "Transforma locales retail, smart lockers y ubicaciones asociadas en nodos de entrega y devolución (Pickup/Drop-Off) integrados en una sola red logística.",
+      },
+      {
+        title: "BOPIS y Recepción en Tienda",
+        description:
+          "Orquesta flujos Buy Online, Pick Up In Store (BOPIS), recepción de paquetes y trazabilidad de entregas para comercios y operadores logísticos.",
+      },
+      {
+        title: "Logística Hub-to-Truck",
+        description:
+          "Coordina la consolidación desde centros de distribución hacia nodos finales de entrega, reduciendo costos de última milla y mejorando la entrega en primer intento.",
+      },
+      {
+        title: "Expansión sin Capital en Flota",
+        description:
+          "Permite ampliar cobertura de entrega aprovechando infraestructura existente de comercios y lockers en lugar de adquirir vehículos dedicados.",
+      },
+      {
+        title: "Conectado a OMNIO y XENVIO",
+        description:
+          "Recibe órdenes enrutadas desde OMNIO y etiquetas desde XENVIO para mantener trazabilidad completa hasta que el cliente retira o recibe su paquete.",
+      },
+    ]}
+    keyTakeaways={[
+      "Convierte tiendas, lockers y socios locales en nodos PUDO unificados",
+      "Soporte nativo para BOPIS, recepción y tracking de última milla",
+      "Orquestación hub-to-truck sin inversión de capital en flota propia",
+      "Integración directa con OMNIO y XENVIO en el ecosistema NOVACREST",
+    ]}
+    relatedModules={[
+      { name: "OMNIO", slug: "omnio", color: "#7db4e8" },
+      { name: "XENVIO", slug: "xenvio", color: "#ddb897" },
+      { name: "PROXIMITY", slug: "proximity", color: "#12F2F2" },
+    ]}
+  />
+</BaseLayout>

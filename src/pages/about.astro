@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { coreModules, extendedModules } from '../data/modules';
 ---
 
 <BaseLayout title="Acerca">
@@ -24,44 +25,30 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </section>
 
       <section class="block">
-        <h2>Los 6 Módulos</h2>
+        <h2>Los {coreModules.length} Módulos</h2>
         <div class="modules-list">
-          <div class="module-item" style="--m-color: #4FC3F7;">
-            <img src="/logos/core.svg" alt="Shipedge" class="module-logo" />
-            <div>
-              <strong>CORE — Shipedge</strong> — Full WMS para centros de distribución y 3PLs. Multi-tenant, facturación automatizada, integración robótica.
-            </div>
-          </div>
-          <div class="module-item" style="--m-color: #7db4e8;">
-            <img src="/logos/omnio.svg" alt="OmniOrders" class="module-logo" />
-            <div>
-              <strong>OMNIO — OmniOrders</strong> — Gestión distribuida de órdenes. Proximity routing, order splitting, sync multi-canal.
-            </div>
-          </div>
-          <div class="module-item" style="--m-color: #ddb897;">
-            <img src="/logos/xenvio.svg" alt="Xenvio" class="module-logo" />
-            <div>
-              <strong>XENVIO</strong> — Multi-carrier rate shopping y labels. 50+ carriers, 100M+ labels generadas.
-            </div>
-          </div>
-          <div class="module-item" style="--m-color: #b497dd;">
-            <img src="/logos/ion.svg" alt="iond" class="module-logo" />
-            <div>
-              <strong>ION — iond.ai</strong> — Plataforma de integración AI-native. ionMind + ionFlow + ionCLI.
-            </div>
-          </div>
-          <div class="module-item" style="--m-color: #66BB6A;">
-            <img src="/logos/edge.svg" alt="BinLogic" class="module-logo" />
-            <div>
-              <strong>EDGE — BinLogic</strong> — Ejecución de warehouse y manejo de materiales. Smart putaway, wave picking, labor management.
-            </div>
-          </div>
-          <div class="module-item" style="--m-color: #97ddd2;">
-            <img src="/logos/novacrest.svg" alt="Novacrest" class="module-logo" />
-            <div>
-              <strong>AI — Novacrest Intelligence</strong> — BI centralizado, ML forecasting, Edge AI, ISO 27001.
-            </div>
-          </div>
+          {coreModules.map((mod) => (
+            <a href={`/${mod.slug}`} class="module-item" style={`--m-color: ${mod.accentColor};`}>
+              <img src={mod.logo} alt={mod.logoAlt ?? mod.name} class="module-logo" />
+              <div>
+                <strong>{mod.aboutTitle ?? mod.name}</strong> — {mod.aboutSummary}
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Ecosistema Extendido</h2>
+        <div class="modules-list">
+          {extendedModules.map((mod) => (
+            <a href={`/${mod.slug}`} class="module-item" style={`--m-color: ${mod.accentColor};`}>
+              <img src={mod.logo} alt={mod.logoAlt ?? mod.name} class="module-logo" />
+              <div>
+                <strong>{mod.aboutTitle ?? mod.name}</strong> — {mod.aboutSummary}
+              </div>
+            </a>
+          ))}
         </div>
       </section>
 
@@ -155,6 +142,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     font-size: 0.875rem;
     color: var(--text-secondary);
     line-height: 1.5;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .module-item:hover {
+    border-color: var(--m-color);
+    background: var(--bg-card-hover);
   }
 
   .module-logo {
